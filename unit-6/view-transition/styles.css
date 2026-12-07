@@ -1,0 +1,205 @@
+/* 1. Named elements and the morph effect.
+   demo.js assigns view-transition-name: active-card to the selected card,
+   then transfers it to the detail panel inside startViewTransition().
+   Only one rendered element has that name in each snapshot.
+   The browser animates position and size; this rule only changes timing. */
+::view-transition-group(active-card) {
+    animation-duration: 750ms;
+    animation-timing-function: ease-in-out;
+}
+
+/* Optional: slow the morph down for the teaching video. */
+.slow-motion::view-transition-group(active-card) {
+    animation-duration: 2500ms;
+}
+
+/* 2. Customizing the animation.
+   The rest of the page uses the browser's default root crossfade.
+   Target the old and new snapshots to change its duration. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 250ms;
+}
+
+/* 3. Reduced motion.
+   Shorten every group and snapshot animation, including slow motion.
+   demo.js also skips startViewTransition() when this preference is set. */
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* Basic page layout. Shared fonts, colors and buttons come from main.css.
+   Cross-document navigation is in ../../css/portfolio-navigation.css. */
+body {
+    color: var(--color-text);
+    background: var(--color-bg);
+    font-size: 1rem;
+}
+
+/* Grid and flex layouts must still respect the hidden attribute. */
+[hidden] {
+    display: none !important;
+}
+
+.skip-link {
+    position: absolute;
+    top: -5rem;
+    padding: 1rem;
+    background: var(--color-bg);
+}
+
+.skip-link:focus {
+    top: 0;
+    z-index: 1;
+}
+
+.lab-header, main, footer {
+    max-inline-size: 70rem;
+    margin-inline: auto;
+    padding: 1.5rem;
+}
+
+.lab-header, .demo-heading, .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lab-header, .demo-heading {
+    justify-content: space-between;
+}
+
+.intro, .explanation {
+    max-inline-size: 65ch;
+    padding-block: 2rem;
+    text-align: start;
+}
+
+h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-block: 1rem;
+}
+
+h2, .detail-copy h3 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-block-end: 1rem;
+}
+
+.eyebrow, .card-action {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.demo, .controls, .idea-card, .detail, pre {
+    border: 1px solid var(--color-border-strong);
+    border-radius: .5rem;
+}
+
+.demo-heading, .stage, .demo-hint {
+    padding: 1.5rem;
+}
+
+.controls {
+    margin-inline: 1.5rem;
+    padding: 1rem;
+}
+
+.controls label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.support {
+    margin: 1rem 1.5rem 0;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.idea-card, .detail {
+    overflow: hidden;
+    background: var(--color-bg);
+}
+
+.idea-card {
+    padding: 0;
+    color: var(--color-text);
+    text-align: start;
+}
+
+.idea-card:hover {
+    background: var(--color-bg);
+    border-color: var(--color-accent);
+}
+
+/* Simple color panels keep the selected card easy to follow. */
+.card-art {
+    display: block;
+    padding: 2rem;
+    color: #172b43;
+    font-size: 2rem;
+}
+
+.art-tokens { background: #c9d9f0; }
+.art-grid { background: #d0e5d9; }
+.art-motion { background: #f1d8c5; }
+
+.card-copy, .detail-copy {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+}
+
+.detail-copy {
+    min-inline-size: 0;
+}
+
+.detail-copy button {
+    justify-self: start;
+}
+
+.demo-hint, footer {
+    border-block-start: 1px solid var(--color-border-strong);
+}
+
+.explanation ol {
+    padding-inline-start: 1.5rem;
+}
+
+.explanation li, .explanation p, .explanation pre {
+    margin-block: 1rem;
+}
+
+pre {
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: .85rem;
+}
+
+@media (width < 48rem) {
+    .card-grid, .detail {
+        grid-template-columns: 1fr;
+    }
+}

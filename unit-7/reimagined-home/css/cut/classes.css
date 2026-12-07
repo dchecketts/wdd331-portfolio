@@ -1,0 +1,64 @@
+/* classes.css */
+/* Using vanilla CSS specificity and selectors to target elements */
+
+body {
+    @apply bg-background text-text flex flex-col min-h-screen;
+
+    main {
+        @apply flex-grow overflow-hidden;
+    }
+}
+
+#head-bar {
+    ul li a {
+        @apply flex items-center gap-1 text-white hover:underline;
+    }
+}
+
+.hero {
+    @apply relative w-full max-h-100 overflow-hidden p-0;
+
+    img {
+        @apply w-full aspect-video object-cover;
+    }
+
+    div {
+        @apply absolute inset-0 flex items-center justify-center bg-black/20;
+
+        h1 {
+            @apply text-white text-shadow-lg text-3xl md:text-6xl font-bold text-center;
+
+            span {
+                @apply whitespace-nowrap;
+            }
+        }
+    }
+}
+
+.icon-bar {
+    @apply alt-bg font-bold min-h-50 py-10 px-15 flex w-full;
+
+    ul {
+        @apply grid grid-cols-2 md:flex md:flex-wrap md:items-center md:justify-around gap-10 my-auto w-full;
+
+        li a {
+            @apply flex flex-col gap-2 items-center text-text text-sm whitespace-nowrap md:text-lg text-center;
+        }
+    }
+
+    img {
+        @apply aspect-square w-15;
+    }
+}
+
+.button-list {
+    @apply flex flex-col items-center my-5 w-fit mx-auto md:flex-row md:gap-3;
+
+    li {
+        @apply w-full whitespace-nowrap;
+    }
+
+    li a {
+        @apply button-link block;
+    }
+}

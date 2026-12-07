@@ -1,0 +1,20 @@
+/* specific.css */
+/* Element-specific single-purpose utilities, such as buttons, logos, or image treatments */
+
+@utility button-link {
+    @apply text-white bg-brand-500 rounded-full px-3 py-2 my-4 text-center md:px-5;
+}
+
+@utility fading-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    /* The mask makes the top transparent, letting the container background show through, allowing the dark theme gradient to affect the image */
+    -webkit-mask-image: linear-gradient(to top, black 70%, transparent 100%);
+    mask-image: linear-gradient(to top, black 70%, transparent 100%);
+}
+
+@utility logo-image {
+    @apply aspect-square min-h-9;
+}

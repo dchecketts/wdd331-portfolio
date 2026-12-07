@@ -17,15 +17,110 @@ The CSS is organized following a hybrid CubeCSS/ITCSS structure, and also featur
 
 Headings use Atkinson Hyperlegible Next, and body text uses Atkinson Hyperlegible.
 
+## Reusable theme menu
+
+Add a mount point and load the classic script on any page:
+
+```html
+<div id="theme-menu"></div>
+<script src="js/theme-menu.js"></script>
+```
+
+The script can also go in the head. Adjust its `src` for nested pages; the
+stylesheet, shared color and spacing tokens, preference script, and SVG sprite
+are resolved relative to `theme-menu.js` automatically. The loader inserts the
+menu, restores the saved preference, and avoids inserting duplicate controls or
+asset tags if included again. Keep the related asset files in their current
+repository locations and serve the page over HTTP.
+
+## SVG icons
+
+The root `sprites.svg` provides `icon-settings`, `icon-light-mode`, and
+`icon-dark-mode`. Reference a symbol using an SVG `<use>` element; set the size
+on the outer SVG. Icons inherit the surrounding CSS `color` through `currentColor`.
+
+```html
+<button type="button" aria-label="Settings">
+    <svg width="24" height="24" aria-hidden="true" focusable="false">
+        <use href="./sprites.svg#icon-settings"></use>
+    </svg>
+</button>
+```
+
+Adjust the relative path from nested pages (for example,
+`../../sprites.svg#icon-light-mode`). Serve the files from the same origin over
+HTTP, such as GitHub Pages or a local development server; opening pages through
+`file://` can block external SVG references. These symbol sprites are intended
+for `<use>`, rather than `<img>`. Give icon-only controls an accessible label as
+shown above; for a standalone meaningful icon, use `role="img"` and an
+`aria-label` on the outer SVG instead of `aria-hidden="true"`.
+
 ## Pages
 
 - [Home](index.html)
 - [Resume](resume.html)
 - [Contact](contact.html)
+
+### Unit 1
+
 - [Custom Properties and Nesting](unit-1/custom-properties/index.html)
+
+### Unit 2
+
 - [Layered Components](unit-2/layered-components/index.html)
+- [PostCSS Demo: Temple Factoids](unit-2/postcss-demo/index.html)
+
+### Unit 3
+
+- [Visual Effects](unit-3/visual-effects/index.html)
+- [Clip-Path and Mask Images](unit-3/clip-path-mask-image/index.html)
+
+### Unit 4
+
 - [Grid Layout Cards](unit-4/grid-layouts/cards.html)
 - [Grid Layout Editorial](unit-4/grid-layouts/editorial.html)
+- [Understanding Minimum Sizes](unit-4/min-width.html)
+- [Container Demo](unit-4/advanced/container-demo.html)
+- [Sticky Demo](unit-4/advanced/sticky-demo.html)
+
+### Unit 5
+
+- [Advanced Text Properties and Font-Relative Units](unit-5/advanced-text/index.html)
+- [Color Scheme Demo](unit-5/color-scheme/index.html)
+
+### Unit 6
+
+- [View Transitions Lab](unit-6/view-transition/index.html)
+
+### Unit 7
+
+- [Reimagined BYU–Idaho Homepage](unit-7/reimagined-home/index.html)
+- [BYU–Idaho Media Collection: images, videos, and audio](unit-7/reimagined-home/README.md)
+
+## View Transitions Lab
+
+The Unit 6 demo morphs a selected CSS idea card into a detail panel and back using
+`document.startViewTransition()` and the unique name `active-card`. Enable or disable
+transitions to compare the DOM swap, or use slow motion to study the animation.
+Unsupported browsers and users who request reduced motion get the same interaction
+with an instant update. Keyboard users can open cards with Enter or Space, return
+with the Back button or Escape, and keep their focus through each view change.
+The page uses plain HTML, CSS, and JavaScript; no build step is required.
+
+The homepage and this lab also load `css/portfolio-navigation.css` to opt in to
+cross-document view transitions in both directions. Only these two pages load it;
+the other portfolio pages navigate normally. Supporting browsers slide the lab in
+from the right and reverse direction when returning home, using the transition
+type `portfolio-navigation` to leave the card morphs independent. Browsers without
+transition type support retain a crossfade. `js/portfolio-navigation.js` adds an
+exit slide and an entry slide around normal link navigation in browsers without
+cross-document support, including earlier Firefox versions. It only intercepts
+plain clicks between these two pages; modified clicks, other links, and downloads
+keep their normal behavior. A short-lived sessionStorage marker coordinates entry;
+if storage is blocked, the exit animation still works. Browser history navigation
+restores the page normally in the fallback, clearing any cached exit transform.
+Reduced motion disables both native and fallback animations. Try it on GitHub Pages or through a local HTTP server rather
+than opening the HTML files directly with `file://`.
 
 ## Resume styles
 

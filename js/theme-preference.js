@@ -44,12 +44,17 @@
     if (input) {
         input.checked = true;
     }
-    document.addEventListener('DOMContentLoaded', () => {
+    const syncMenu = () => {
         const input = document.querySelector(
             `.theme-menu input[name="theme-preference"][value="${value}"]`
         );
         if (input) input.checked = true;
-    });
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncMenu, { once: true });
+    } else {
+        syncMenu();
+    }
 
 
     document.addEventListener('change', (e) => {

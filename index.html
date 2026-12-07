@@ -1,44 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-portfolio-page="home">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daniel Checketts - Portfolio</title>
-    <script src="./js/theme-preference.js"></script>
+    <script src="./js/theme-menu.js"></script>
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/portfolio-navigation.css">
+    <script src="js/portfolio-navigation.js"></script>
 </head>
 <body>
 
 <header class="site-header">
-    <nav aria-label="Portfolio">
-        <ul class="site-header-links">
-            <li><a class="site-header-link" href="index.html" aria-current="page">Home</a></li>
-            <li><a class="site-header-link" href="resume.html">Resume</a></li>
-            <li><a class="site-header-link" href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
-    <details class="theme-menu">
-        <summary class="theme-control">
-            <span class="visually-hidden">Color scheme</span>
-        </summary>
-        <div class="theme-extra" role="group" aria-label="Choose color scheme">
-            <label class="theme-control theme-pick" data-theme-pick="light">
-                <input name="theme-preference" type="radio" value="light">
-                <span aria-hidden="true">&#9788;&#65039;</span>
-                <span class="visually-hidden">Light</span>
-            </label>
-            <label class="theme-control theme-pick" data-theme-pick="system">
-                <input name="theme-preference" type="radio" value="system">
-                <span aria-hidden="true">&#9881;&#65039;</span>
-                <span class="visually-hidden">System default</span>
-            </label>
-            <label class="theme-control theme-pick" data-theme-pick="dark">
-                <input name="theme-preference" type="radio" value="dark">
-                <span aria-hidden="true">&#127766;</span>
-                <span class="visually-hidden">Dark</span>
-            </label>
-        </div>
-    </details>
+    <div class="theme-header-content">
+        <nav aria-label="Portfolio">
+            <ul class="site-header-links">
+                <li><a class="site-header-link" href="index.html" aria-current="page">Home</a></li>
+                <li><a class="site-header-link" href="resume.html">Resume</a></li>
+                <li><a class="site-header-link" href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div id="theme-menu"></div>
 </header>
 
     <main>
@@ -62,6 +45,7 @@
                 <li><a href="unit-2/layered-components/index.html">
                     Layered Components
                 </a></li>
+                <li><a href="unit-2/postcss-demo/index.html">PostCSS Demo: Temple Factoids</a></li>
             </ul>
 
             <h3>Unit 3</h3>
@@ -69,6 +53,7 @@
                 <li><a href="unit-3/visual-effects/index.html">
                     Visual Effects
                 </a></li>
+                <li><a href="unit-3/clip-path-mask-image/index.html">Clip-Path and Mask Images</a></li>
             </ul>
 
             <h3>Unit 4</h3>
@@ -78,6 +63,7 @@
                     <ul id="main-unit">
                         <li><a href="unit-4/grid-layouts/cards.html">Cards Example</a></li>
                         <li><a href="unit-4/grid-layouts/editorial.html">Editorial Example</a></li>
+                        <li><a href="unit-4/min-width.html">Understanding Minimum Sizes</a></li>
                     </ul>
                 </li>
                 <li>
@@ -91,6 +77,15 @@
             <h3>Unit 5</h3>
             <ul id="unit-5">
                 <li><a href="unit-5/advanced-text/index.html">Advanced Text Properties and Font-Relative Units</a></li>
+                <li><a href="unit-5/color-scheme/index.html">Color Scheme Demo</a></li>
+            </ul>
+            <h3>Unit 6</h3>
+            <ul id="unit-6">
+                <li><a href="unit-6/view-transition/index.html">View Transitions Lab</a></li>
+            </ul>
+            <h3>Unit 7</h3>
+            <ul id="unit-7">
+                <li><a href="unit-7/reimagined-home/index.html">Reimagined BYU–Idaho Homepage</a></li>
             </ul>
         </section>
     </main>
