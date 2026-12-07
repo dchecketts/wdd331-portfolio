@@ -1,0 +1,28 @@
+/* general.css */
+/* Reusable Tailwind v4 utility classes */
+
+@utility alt-bg {
+    @apply bg-accent-gray/10;
+}
+
+@utility arrow-link {
+    @apply text-brand-500 hover:text-brand-600 inline-flex items-center gap-1 w-fit;
+
+    & span:nth-of-type(2) {
+        @apply transition-transform duration-300 w-fit;
+    }
+
+    &:hover span:nth-of-type(2) {
+        @apply translate-x-1 w-fit;
+    }
+}
+
+@utility content-section {
+    @apply px-5;
+}
+
+@utility image-container {
+    width: 100%;
+    height: 256px;
+    background-color: var(--color-background);
+}

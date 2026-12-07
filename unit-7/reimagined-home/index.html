@@ -5,9 +5,31 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Brigham Young University-Idaho</title>
         <link rel="stylesheet" href="css/styles.css">
+        <script src="./scripts/main.js" defer></script>
     </head>
     <body>
-        <header>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+        <symbol id="x-logo" viewBox="0 0 1200 1227">
+            <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" fill="currentColor"/>
+        </symbol>
+        <symbol id="instagram-logo" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M2 6C2 3.79086 3.79086 2 6 2H18C20.2091 2 22 3.79086 22 6V18C22 20.2091 20.2091 22 18 22H6C3.79086 22 2 20.2091 2 18V6ZM6 4C4.89543 4 4 4.89543 4 6V18C4 19.1046 4.89543 20 6 20H18C19.1046 20 20 19.1046 20 18V6C20 4.89543 19.1046 4 18 4H6ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9ZM7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12ZM17.5 8C18.3284 8 19 7.32843 19 6.5C19 5.67157 18.3284 5 17.5 5C16.6716 5 16 5.67157 16 6.5C16 7.32843 16.6716 8 17.5 8Z" fill="currentColor"/>
+        </symbol>
+        <symbol id="youtube-logo" viewBox="0 0 576 512">
+            <path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" fill="currentColor"/>
+        </symbol>
+        <symbol id="facebook-logo" viewBox="0 0 320 512">
+            <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z" fill="currentColor"/>
+        </symbol>
+        <symbol id="linkedin-logo" viewBox="0 0 448 512">
+            <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z" fill="currentColor"/>
+        </symbol>
+        <!-- more symbols -->
+    </svg>
+
+
+    <header>
             <nav id="head-bar" class="bg-brand-500 text-white flex justify-center md:justify-start md:flex-row-reverse px-5 py-2">
                 <ul class="flex gap-3">
                     <li><a href="#">Give</a></li>
@@ -220,6 +242,10 @@
                             <span>Apply</span>
                         </a></li>
                     <li><a href="#">
+                        <img src="https://brightspotcdn.byui.edu/18/37/219d30d74f3eaeabf5ce3a48adb0/graduate-cap-byu-royal.svg" alt="Graduation Cap">
+                        <span>Explore Majors</span>
+                    </a></li>
+                    <li><a href="#">
                         <img src="https://brightspotcdn.byui.edu/61/32/fc0d58ca437fb6f4eb940a4f59fe/envelope-money-payroll-byu-royal.svg" alt="Envelope">
                         <span>Admissions</span>
                     </a></li>
@@ -239,33 +265,33 @@
 
             </section>
             <section id="content" class="content-section">
-                <div class="my-15 flex flex-col md:flex-row md:mx-10">
+                <div class="my-15 flex flex-col md:flex-row md:gap-10 md:w-3/4 md:mx-auto">
                     <div class="flex flex-col gap-3 mb-10">
-                        <h2 class="text-4xl mb-5">Develop Discipleship</h2>
+                        <h2 class="text-4xl mb-5 font-bold md:text-5xl">Develop Discipleship</h2>
                         <p class="text-lg">You’ll grow not only in academic and professional skills, but also in faith, integrity, and other Christlike attributes.</p>
-                        <a href="#" class="text-lg">
+                        <a href="#" class="text-lg arrow-link">
                             <span>About BYU-I</span>
                             <span>&RightArrow;</span>
                         </a>
                     </div>
                     <img src="https://brightspotcdn.byui.edu/dims4/default/37a3339/2147483647/strip/true/crop/1600x648+0+0/resize/1600x648!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F15%2F89%2F40a435de4db6a5515675717951dc%2Fhugger-mchuggersons.png"
-                         alt="Two people hug on campus" class="mb-5 md:max-w-2/3 mx-auto w-full h-auto object-contain">
-                </div>
-                <div class="my-15 flex flex-col md:flex-row md:mx-10">
-                    <img src="https://brightspotcdn.byui.edu/dims4/default/d7692f9/2147483647/strip/true/crop/3709x2084+0+0/resize/1780x1000!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Ff3%2Ff5%2F6d00298d4853a905a2f02f67afbf%2Fbyui-faculty-and-student-featured-image.png"
-                         alt="Four images showcasing students and professors interacting with one another" class="mb-5 md:max-w-2/3 mx-auto w-full h-auto object-contain">
-                    <div class="flex flex-col gap-3 mb-10">
-                        <h2 class="text-4xl mb-5">Experience Inspired Education</h2>
-                        <p class="text-lg">Achieve your goals with guidance from expert teachers who inspire spiritual and academic growth from day one.</p>
-                        <a href="#" class="font-bold mb-5 text-xl">
-                            <span>Search Majors & Degrees</span>
-                            <span>&RightArrow;</span></a>
-                        <a href="#" class="text-lg arrow-link">
-                            <span>Explore Academics</span>
-                            <span>&RightArrow;</span></a>
-                    </div>
+                         alt="Two people hug on campus" class="mb-5 md:max-w-2/3 mx-auto w-full h-auto object-contain md:max-h-100">
                 </div>
             </section>
+            <section class="flex flex-col-reverse md:flex-row bg-accent-gray/10 px-5 py-15 gap-5">
+                <div class="my-15 flex flex-col md:flex-row md:gap-10 md:w-3/4 md:mx-auto">
+                    <div class="flex flex-col gap-3">
+                        <h2 class="text-4xl md:mb-5 font-bold md:text-5xl"><a href="#">Education Designed to Take You Further</a></h2>
+                        <p class="text-lg">BYU-Idaho provides a rigorous, teaching-focused education, personal mentorship, and hands-on learning to prepare students for careers and graduate school.</p>
+                        <a href="#" class="text-lg arrow-link"><span>Explore Academics</span><span>&RightArrow;</span></a>
+                    </div>
+
+                    <img src="https://brightspotcdn.byui.edu/dims4/default/f427afe/2147483647/strip/true/crop/890x500+0+0/resize/1780x1000!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F0c%2F02%2F3e8dd27341f9a7891627c7cf9081%2Ffinalalumnitemplate.jpg" alt="Students have graduated to work in industries such as aerospace." class="mb-5 md:max-w-2/3 mx-auto w-full h-auto object-contain md:max-h-120">
+                </div>
+
+
+            </section>
+
             <section id="video-carousel">
                 <ul>
                     <li></li>
@@ -275,50 +301,81 @@
                     <li></li>
                 </ul>
             </section>
+
             <section id="activity-content" class="content-section bg-accent-gray/10 py-10 md:px-10 md:py-15">
-                <h2 class="text-4xl mb-5 md:text-6xl">Find Your Fun</h2>
-                <p class="text-lg">With all there is to do on campus, BYU-Idaho is big enough to meet new people every day, but small enough to make lifelong friendships.</p>
+                <div class="md:w-9/10 md:mx-auto">
+                    <h2 class="text-4xl mb-5 md:text-6xl">Find Your Fun</h2>
+                    <p class="text-lg">With all there is to do on campus, BYU-Idaho is big enough to meet new people every day, but small enough to make lifelong friendships.</p>
 
-                <div class="md:flex">
-                    <div class="flex flex-col md:flex-row my-5">
-                        <img src="https://brightspotcdn.byui.edu/dims4/default/b2fae83/2147483647/strip/true/crop/4000x4000+2000+0/resize/1136x1136!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F6c%2Fda%2F38111a7e43b3a3df443588a660be%2F230909-inight-397.png"
-                             alt="A large crowd at a dance" class="aspect-square shadow-xl mb-5 md:h-80">
-                        <div class="px-5 flex flex-col">
-                            <div class="w-1/3 h-1 bg-brand-500 mt-1 mb-5"></div>
-                            <h3 class="text-lg font-bold">Life on Campus</h3>
-                            <p class="font-light text-sm my-2">Connect with others who share your values. With 1,000s of campus activities, there's something for everyone. </p>
-                            <a href="#" class="text-lg arrow-link mb-3">
-                                <span>Student Life</span>
-                                <span>&RightArrow;</span>
-                            </a>
+                    <div class="md:flex">
+                        <div class="flex flex-col md:flex-row my-5">
+                            <img src="https://brightspotcdn.byui.edu/dims4/default/b2fae83/2147483647/strip/true/crop/4000x4000+2000+0/resize/1136x1136!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F6c%2Fda%2F38111a7e43b3a3df443588a660be%2F230909-inight-397.png"
+                                 alt="A large crowd at a dance" class="aspect-square shadow-xl mb-5 md:h-80">
+                            <div class="px-5 flex flex-col">
+                                <div class="w-1/3 h-1 bg-brand-500 mt-1 mb-5"></div>
+                                <h3 class="text-lg font-bold">Life on Campus</h3>
+                                <p class="font-light text-sm my-2">Connect with others who share your values. With 1,000s of campus activities, there's something for everyone. </p>
+                                <a href="#" class="text-lg arrow-link mb-3">
+                                    <span>Student Life</span>
+                                    <span>&RightArrow;</span>
+                                </a>
 
-                            <a href="#" class="text-lg arrow-link mb-3">
-                                <span>Housing</span>
-                                <span>&RightArrow;</span>
-                            </a>
+                                <a href="#" class="text-lg arrow-link mb-3">
+                                    <span>Housing</span>
+                                    <span>&RightArrow;</span>
+                                </a>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="flex flex-col md:flex-row my-5">
-                        <img src="https://brightspotcdn.byui.edu/dims4/default/1a81fb5/2147483647/strip/true/crop/3818x3818+1376+0/resize/1136x1136!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F59%2F02%2F6983962741fdb5e80d19a2b9712a%2F190710-mountainbiking-04.jpg"
-                             alt="A couple biking on a trail between large bushes" class="aspect-square shadow-xl mb-5 md:h-80">
-                        <div class="px-5 flex flex-col">
-                            <div class="w-1/3 h-1 bg-brand-500 mt-1 mb-5"></div>
-                            <h3 class="text-lg font-bold">Explore Idaho's Epic Landscape</h3>
-                            <p class="font-light text-sm my-2">From rock climbing and kayaking to hiking and whitewater rafting, enjoy the very best outdoor recreation that Southeast Idaho has to offer</p>
-                            <a href="#" class="text-lg arrow-link mb-3">
-                                <span>Explore Southeast Idaho</span>
-                                <span>&RightArrow;</span>
-                            </a>
+                        <div class="flex flex-col md:flex-row my-5">
+                            <img src="https://brightspotcdn.byui.edu/dims4/default/1a81fb5/2147483647/strip/true/crop/3818x3818+1376+0/resize/1136x1136!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F59%2F02%2F6983962741fdb5e80d19a2b9712a%2F190710-mountainbiking-04.jpg"
+                                 alt="A couple biking on a trail between large bushes" class="aspect-square shadow-xl mb-5 md:h-80">
+                            <div class="px-5 flex flex-col">
+                                <div class="w-1/3 h-1 bg-brand-500 mt-1 mb-5"></div>
+                                <h3 class="text-lg font-bold">Explore Idaho's Epic Landscape</h3>
+                                <p class="font-light text-sm my-2">From rock climbing and kayaking to hiking and whitewater rafting, enjoy the very best outdoor recreation that Southeast Idaho has to offer</p>
+                                <a href="#" class="text-lg arrow-link mb-3">
+                                    <span>Explore Southeast Idaho</span>
+                                    <span>&RightArrow;</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
-            <section id="graduates">
-                <div></div>
-                <div></div>
+            <section id="campus-news" class="bg-accent-gray/30 py-10 flex flex-col items-center gap-3">
+                <h2 class="text-3xl">News at BYU-Idaho</h2>
+                <div class="px-5 flex flex-col gap-3">
+                    <a href="#">
+                        <div class="bg-white dark:bg-black dark:text-white rounded-md overflow-hidden">
+                            <img src="https://brightspotcdn.byui.edu/dims4/default/ff2f9ff/2147483647/strip/true/crop/7510x4208+0+401/resize/1260x706!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F04%2F0f%2F72d5af694a6d96b2023ce4b7229b%2Fmoline-35.jpg"
+                                 alt="Rascal Flatts on a stage">
+                            <div class="px-5 py-3">
+                                <div>
+                                    <span class="text-brand-500/70 italic">Campus Events</span>
+                                    <span> - </span>
+                                    <span class="text-black/70 italic">November 18, 2026</span>
+                                </div>
+                                <h3 class="py-3 text-2xl">Country Rascal Flatts Coming to BYU-Idaho This Spring</h3>
+                                <p>The trio behind “Bless The Broken Road,” “What Hurts the Most,” and “Life Is a Highway” will perform at the BYU-Idaho Center on Saturday, March 20, 2027.</p>
+                                <p class="py-2 arrow-link mx-auto md:hidden"><span>Read More</span><span>&RightArrow;</span></p>
+                            </div>
+                        </div>
+                    </a>
+                    <div>
+                        <span>Career-Ready</span>
+                        <span>November 13, 2026</span>
+                        <h3>A Professor’s Guidance Opened the Door to Prestigious Graduate Program</h3>
+                        <p>Learn how individualized faculty mentorship helped Brian Ellis recognize and pursue an opportunity for admission to the University of Chicago Booth’s prestigious graduate business program that he hadn't previously considered.</p>
+                    </div>
+                    <div>
+                        <span>Career-Ready</span>
+                        <span>November 13, 2026</span>
+                        <h3>BYU-Idaho Graduate Helps Land Spacecraft on the Moon</h3>
+                        <p>BYUI graduate credits small classes, personal faculty mentoring, and hands-on group projects with helping him develop the skills and confidence to pursue an engineering career with top aerospace companies.</p>
+                    </div>
+                </div>
             </section>
-            <section id="campus-news"></section>
             <section id="next-steps" class="pt-10">
                 <h2 class="text-3xl text-center md:text-5xl md:font-bold">What's Next?</h2>
                 <ul class="button-list">
@@ -339,12 +396,73 @@
             </section>
         </main>
         <footer>
-            <div id="main-footer">
-                <ul id="contact-footer"></ul>
-                <ul></ul>
-                <ul id="socials"></ul>
+            <div id="top-footer" class="bg-brand-500 flex flex-col items-center py-10 gap-5 text-white text-xl md:flex-row md:px-10 md:w-full md:items-start">
+                <a href="#" class="md:mr-10"><img src="https://brightspotcdn.byui.edu/05/03/49af98c440f3b6174c307b9005a0/byu-i-footer-logo.svg" alt="Brigham Young University-Idaho Logo"></a>
+                <div class="w-full">
+                    <div id="central-footer" class="grow w-fit md:w-full mx-auto flex flex-col gap-5 mb-15">
+                        <ul id="contact-section" class="flex flex-col gap-5 items-center border-b-2 border-brand-100 w-fit pb-5 md:flex-row md:w-full md:justify-start">
+                            <li>Call or Text <a href="#" class="underline">123-456-7890</a></li>
+                            <li><a href="#" class="underline">ask@byui.edu</a></li>
+                            <li><a href="#" class="underline">WhatsApp</a></li>
+                            <li><a href="#" class="underline">Get Help</a></li>
+                        </ul>
+                        <ul id="key-pages" class="flex flex-col gap-5 items-center w-fit mx-auto md:w-full md:flex-row md:justify-start">
+                            <li><a href="#" class="hover:underline">Devotionals</a></li>
+                            <li><a href="#" class="hover:underline">Campus Map</a></li>
+                            <li><a href="#" class="hover:underline">Campus Tours</a></li>
+                            <li><a href="#" class="hover:underline">Employment</a></li>
+                            <li><a href="#" class="hover:underline">Give to BYU-Idaho</a></li>
+                        </ul>
+                    </div>
+                    <ul id="social-media" class="flex w-fit mx-auto gap-5 md:mx-0">
+                        <li><a href="#">
+                            <svg class="aspect-square w-5">
+                                <use href="#x-logo"></use>
+                            </svg>
+                        </a></li>
+                        <li><a href="#">
+                            <svg class="aspect-square w-5">
+                                <use href="#instagram-logo"></use>
+                            </svg>
+
+
+                        </a></li>
+                        <li><a href="#">
+                            <svg class="aspect-square w-5">
+                                <use href="#youtube-logo"></use>
+                            </svg>
+                        </a></li>
+                        <li><a href="#">
+                            <svg class="aspect-square w-5">
+                                <use href="#facebook-logo"></use>
+                            </svg>
+                        </a></li>
+                        <li><a href="#">
+                            <svg class="aspect-square w-5">
+                                <use href="#linkedin-logo"></use>
+                            </svg>
+                        </a></li>
+                    </ul>
+                </div>
             </div>
-            <div id="sub-footer"></div>
+            <div id="bottom-footer" class="bg-accent-gray/10 dark:bg-black min-h-5 flex flex-col md:flex-row dark:text-white px-5 md:px-15 py-10">
+                <div id="address" class="flex flex-col gap-2 text-sm mb-10 md:mb-5">
+                    <span class="font-bold">Welcome Center</span>
+                    <span>101 E. Viking Drive</span>
+                    <span>Rexburg, ID 83460</span>
+                </div>
+                <ul id="disclaimers" class="flex flex-wrap gap-3 text-sm mx-auto">
+                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Accessibility</a></li>
+                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Technical Help</a></li>
+                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Room Scheduling</a></li>
+                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Website Feedback</a></li>
+                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Security</a></li>
+                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Privacy</a></li>
+                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Legal</a></li>
+                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Cookie Preferences</a></li>
+                    <li class="pr-3"><a href="#" class="hover:underline">&copy; 2026 BYU-Idaho</a></li>
+                </ul>
+            </div>
         </footer>
     </body>
 </html>

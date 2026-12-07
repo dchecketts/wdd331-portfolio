@@ -1,0 +1,8 @@
+/* main.css */
+/* Unified import file for Tailwind v4 utility classes */
+
+/* General: Reusable utility classes intended to cut down repetition within the HTML, using Tailwind as a DSL */
+@import "./general.css";
+
+/* Specific: Utility classes intended to target a specific singular element, such as a site-wide navigation or footer */
+@import "./specific.css";

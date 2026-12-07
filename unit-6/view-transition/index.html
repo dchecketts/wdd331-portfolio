@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-portfolio-page="lab">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A View Transitions API lab with named card morphs and accessible fallbacks.">
+    <title>View Transitions Lab | Daniel Checketts</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../../css/portfolio-navigation.css">
+    <script src="../../js/portfolio-navigation.js"></script>
+    <script src="demo.js" defer></script>
+    <script src="../../js/theme-menu.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="lab-header theme-header">
+    <div class="theme-header-content">
+        <a href="../../index.html">&larr; Back to portfolio</a>
+        <span>WDD 331R / Unit 6</span>
+    </div>
+    <div id="theme-menu"></div>
+</header>
+<main id="main">
+    <div class="intro">
+        <p class="eyebrow">The motion lab / 01</p>
+        <h1>A small card.<br>A smooth change.</h1>
+        <p>Explore three CSS ideas. Open a card and watch the browser morph it into a detail panel, then follow it back to the grid.</p>
+    </div>
+    <section class="demo" aria-labelledby="demo-title">
+        <div class="demo-heading">
+            <h2 id="demo-title">From overview to detail</h2>
+            <p>Same document. Two states.</p>
+        </div>
+        <fieldset class="controls" id="controls" hidden>
+            <legend>Compare the transition</legend>
+            <label><input type="checkbox" id="animate" checked> Enable transitions</label>
+            <label><input type="checkbox" id="slow"> Slow motion</label>
+        </fieldset>
+        <p class="support" id="support" role="status">Enable JavaScript to try the interactive card-to-detail demonstration.</p>
+        <div class="stage" id="stage">
+            <div class="card-grid" id="card-grid">
+                <button class="idea-card" type="button" data-idea="tokens" disabled>
+                    <span class="card-art art-tokens" aria-hidden="true"><span>01</span></span>
+                    <span class="card-copy"><span class="eyebrow">CSS / Foundations</span><span class="card-title">Design tokens</span><span>Give your design decisions a shared vocabulary.</span><span class="card-action">Explore tokens &nearr;</span></span>
+                </button>
+                <button class="idea-card" type="button" data-idea="grid" disabled>
+                    <span class="card-art art-grid" aria-hidden="true"><span>02</span></span>
+                    <span class="card-copy"><span class="eyebrow">CSS / Layout</span><span class="card-title">Grid systems</span><span>Turn a collection of elements into a composition.</span><span class="card-action">Explore grid &nearr;</span></span>
+                </button>
+                <button class="idea-card" type="button" data-idea="motion" disabled>
+                    <span class="card-art art-motion" aria-hidden="true"><span>03</span></span>
+                    <span class="card-copy"><span class="eyebrow">CSS / Interaction</span><span class="card-title">Meaningful motion</span><span>Help people follow what changed and where it went.</span><span class="card-action">Explore motion &nearr;</span></span>
+                </button>
+            </div>
+            <article class="detail" id="detail" aria-labelledby="detail-title" hidden>
+                <div class="card-art" id="detail-art" aria-hidden="true"><span id="detail-number"></span></div>
+                <div class="detail-copy">
+                    <p class="eyebrow" id="detail-tag"></p>
+                    <h3 id="detail-title" tabindex="-1"></h3>
+                    <p id="detail-body"></p>
+                    <pre><code id="detail-code"></code></pre>
+                    <button type="button" id="back">&larr; Back to cards</button>
+                </div>
+            </article>
+        </div>
+        <p class="demo-hint">Try it: disable transitions, open a card, then enable transitions and repeat. Use slow motion to study the morph.</p>
+    </section>
+    <section class="explanation" aria-labelledby="how-title">
+        <p class="eyebrow">Behind the change</p>
+        <h2 id="how-title">One update. Two snapshots.</h2>
+        <ol>
+            <li><strong>Capture.</strong> The selected card gets the unique name <code>active-card</code>. The browser captures the old state.</li>
+            <li><strong>Update.</strong> Inside the callback, hide the grid, show the detail panel, and transfer the name to the panel.</li>
+            <li><strong>Animate.</strong> The browser captures the new state and interpolates the named element’s position and size.</li>
+        </ol>
+        <pre><code>// The same DOM update runs in either case.
+if (document.startViewTransition) {
+    document.startViewTransition(update);
+} else {
+    update();
+}</code></pre>
+        <p>The cards above change the DOM on one page. For a cross-document example, follow <a href="../../index.html">Back to portfolio</a>, then open this lab again from Unit 6. Both pages opt in with <code>@view-transition</code> and the type <code>portfolio-navigation</code>. The lab slides in from the right; returning home reverses the direction. In browsers without cross-document support, JavaScript slides the outgoing page away, follows the link, then slides the destination into place. Other portfolio pages navigate normally. Reduced motion disables the page transition.</p>
+        <p>Each transition name belongs to only one rendered element per snapshot. The script clears names after each transition, restores keyboard focus, and skips animation when reduced motion is requested.</p>
+        <p><a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API">Read the View Transition API reference on MDN &nearr;</a></p>
+    </section>
+</main>
+<footer>&copy; 2026 Daniel Checketts · <a href="../../index.html">Portfolio</a></footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+/* Loaded only by the homepage and Unit 6 View Transitions Lab.
+   Both documents must opt in, so other portfolio pages navigate normally.
+   A transition type keeps these slides separate from the lab's card morphs.
+   Direction follows the destination page, including browser Back/Forward. */
+@view-transition {
+    navigation: auto;
+    types: portfolio-navigation;
+}
+
+html:active-view-transition-type(portfolio-navigation)::view-transition-old(root),
+html:active-view-transition-type(portfolio-navigation)::view-transition-new(root) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+    animation-fill-mode: both;
+    mix-blend-mode: normal;
+}
+
+/* Going into the lab moves the viewport to the right. */
+html[data-portfolio-page="lab"]:active-view-transition-type(portfolio-navigation)::view-transition-old(root) {
+    animation-name: portfolio-exit-left;
+}
+html[data-portfolio-page="lab"]:active-view-transition-type(portfolio-navigation)::view-transition-new(root) {
+    animation-name: portfolio-enter-right;
+}
+
+/* Returning home reverses the motion. */
+html[data-portfolio-page="home"]:active-view-transition-type(portfolio-navigation)::view-transition-old(root) {
+    animation-name: portfolio-exit-right;
+}
+html[data-portfolio-page="home"]:active-view-transition-type(portfolio-navigation)::view-transition-new(root) {
+    animation-name: portfolio-enter-left;
+}
+
+@keyframes portfolio-exit-left {
+    to { transform: translateX(-100%); }
+}
+@keyframes portfolio-enter-right {
+    from { transform: translateX(100%); }
+}
+@keyframes portfolio-exit-right {
+    to { transform: translateX(100%); }
+}
+@keyframes portfolio-enter-left {
+    from { transform: translateX(-100%); }
+}
+
+/* Real page loads remain intact in the JavaScript fallback. The head script
+   sets the incoming state before paint, avoiding a flash of the resting page. */
+html[data-navigation-fallback] {
+    overflow-x: clip;
+}
+html[data-navigation-enter] body {
+    animation-duration: 225ms;
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+    animation-fill-mode: both;
+}
+html[data-navigation-enter="forward"] body {
+    animation-name: portfolio-fallback-enter-right;
+}
+html[data-navigation-enter="back"] body {
+    animation-name: portfolio-fallback-enter-left;
+}
+@keyframes portfolio-fallback-enter-right {
+    from { transform: translateX(100vw); }
+    to { transform: none; }
+}
+@keyframes portfolio-fallback-enter-left {
+    from { transform: translateX(-100vw); }
+    to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+
+    html:active-view-transition-type(portfolio-navigation)::view-transition-old(root),
+    html:active-view-transition-type(portfolio-navigation)::view-transition-new(root) {
+        animation: none;
+    }
+
+    html[data-navigation-enter] body {
+        animation: none;
+    }
+}
