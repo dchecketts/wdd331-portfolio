@@ -20,9 +20,7 @@
 @import "./cut/utilities/main.css";
 
 /* Temporary Rules to focus on styling one section at a time */
-#main-nav {
-    display: none;
-}
+
 
 #video-carousel {
     background-color: light-dark(black, white);

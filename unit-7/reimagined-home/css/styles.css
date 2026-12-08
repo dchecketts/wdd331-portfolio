@@ -229,6 +229,9 @@
   .mt-1 {
     margin-top: var(--spacing);
   }
+  .mt-7 {
+    margin-top: calc(var(--spacing) * 7);
+  }
   .mt-auto {
     margin-top: auto;
   }
@@ -269,8 +272,14 @@
       translate: var(--tw-translate-x) var(--tw-translate-y);
     }
   }
+  .block {
+    display: block;
+  }
   .flex {
     display: flex;
+  }
+  .hidden {
+    display: none;
   }
   .table {
     display: table;
@@ -292,6 +301,9 @@
   }
   .h-1 {
     height: var(--spacing);
+  }
+  .h-20 {
+    height: calc(var(--spacing) * 20);
   }
   .h-auto {
     height: auto;
@@ -317,6 +329,12 @@
   .w-6 {
     width: calc(var(--spacing) * 6);
   }
+  .w-10 {
+    width: calc(var(--spacing) * 10);
+  }
+  .w-20 {
+    width: calc(var(--spacing) * 20);
+  }
   .w-fit {
     width: fit-content;
   }
@@ -331,6 +349,24 @@
   }
   .border-collapse {
     border-collapse: collapse;
+  }
+  .scale-150 {
+    --tw-scale-x: 150%;
+    --tw-scale-y: 150%;
+    --tw-scale-z: 150%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  .scale-155 {
+    --tw-scale-x: 155%;
+    --tw-scale-y: 155%;
+    --tw-scale-z: 155%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  .scale-160 {
+    --tw-scale-x: 160%;
+    --tw-scale-y: 160%;
+    --tw-scale-z: 160%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
   }
   .resize {
     resize: both;
@@ -347,8 +383,8 @@
   .items-center {
     align-items: center;
   }
-  .items-start {
-    align-items: flex-start;
+  .justify-between {
+    justify-content: space-between;
   }
   .justify-center {
     justify-content: center;
@@ -413,8 +449,14 @@
   .object-contain {
     object-fit: contain;
   }
+  .object-cover {
+    object-fit: cover;
+  }
   .content-section {
     padding-inline: calc(var(--spacing) * 5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
   }
   .px-5 {
     padding-inline: calc(var(--spacing) * 5);
@@ -540,17 +582,14 @@
     .md\:mx-auto {
       margin-inline: auto;
     }
-    .md\:my-5 {
-      margin-block: calc(var(--spacing) * 5);
-    }
-    .md\:mt-3 {
-      margin-top: calc(var(--spacing) * 3);
-    }
     .md\:mt-5 {
       margin-top: calc(var(--spacing) * 5);
     }
     .md\:mr-10 {
       margin-right: calc(var(--spacing) * 10);
+    }
+    .md\:mb-0 {
+      margin-bottom: 0px;
     }
     .md\:mb-5 {
       margin-bottom: calc(var(--spacing) * 5);
@@ -612,9 +651,6 @@
     .md\:px-15 {
       padding-inline: calc(var(--spacing) * 15);
     }
-    .md\:py-5 {
-      padding-block: calc(var(--spacing) * 5);
-    }
     .md\:py-7 {
       padding-block: calc(var(--spacing) * 7);
     }
@@ -635,28 +671,17 @@
     }
   }
   @media (prefers-color-scheme: dark) {
+    .dark\:block {
+      display: block;
+    }
+    .dark\:hidden {
+      display: none;
+    }
     .dark\:bg-black {
       background-color: var(--color-black);
     }
-    .dark\:text-brand-300 {
-      color: var(--color-brand-300);
-    }
     .dark\:text-brand-400 {
       color: var(--color-brand-400);
-    }
-    .dark\:text-brand-500 {
-      color: var(--color-brand-500);
-    }
-    .dark\:text-brand-500\/30 {
-      color: color-mix(in srgb, oklch(from #006EB6 l c h) 30%, transparent);
-    }
-    @supports (color: color-mix(in lab, red, red)) {
-      .dark\:text-brand-500\/30 {
-        color: color-mix(in oklab, var(--color-brand-500) 30%, transparent);
-      }
-    }
-    .dark\:text-brand-700 {
-      color: var(--color-brand-700);
     }
     .dark\:text-white {
       color: var(--color-white);
@@ -821,9 +846,6 @@
     }
   }
 }
-#main-nav {
-  display: none;
-}
 #video-carousel {
   background-color: light-dark(black, white);
   min-height: 0.50rem;
@@ -846,6 +868,21 @@
   syntax: "*";
   inherits: false;
   initial-value: 0;
+}
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
 }
 @property --tw-border-style {
   syntax: "*";
@@ -942,6 +979,9 @@
       --tw-translate-x: 0;
       --tw-translate-y: 0;
       --tw-translate-z: 0;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
       --tw-border-style: solid;
       --tw-font-weight: initial;
       --tw-shadow: 0 0 #0000;
