@@ -12,7 +12,8 @@ function toggleMenu(isOpen: boolean) {
     mobileMenuButton?.setAttribute("aria-expanded", String(isOpen));
     mobileMenuButton?.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     mobileMenuIcon?.setAttribute("href", isOpen ? "#close-icon" : "#menu-icon");
-    document.body.classList.toggle("overflow-hidden", isOpen);
+    // Lock only the viewport; locking body changes the sticky header's scroll container.
+    document.documentElement.classList.toggle("overflow-hidden", isOpen);
 }
 
 mobileMenuButton?.addEventListener("click", () => {
