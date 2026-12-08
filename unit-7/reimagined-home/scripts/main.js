@@ -53,8 +53,12 @@ const desktopSearchButton = document.getElementById("desktop-search-button");
 const desktopSearchPanel = document.getElementById("desktop-search-panel");
 const desktopSearchInput = document.getElementById("desktop-search-input");
 function toggleDesktopSearch(isOpen) {
-    if (desktopSearchPanel)
-        desktopSearchPanel.hidden = !isOpen;
+    var _a;
+    if (desktopSearchPanel) {
+        desktopSearchPanel.inert = !isOpen;
+        desktopSearchPanel.setAttribute("aria-hidden", String(!isOpen));
+        (_a = desktopSearchPanel.parentElement) === null || _a === void 0 ? void 0 : _a.classList.toggle("is-open", isOpen);
+    }
     desktopSearchButton === null || desktopSearchButton === void 0 ? void 0 : desktopSearchButton.setAttribute("aria-expanded", String(isOpen));
     desktopSearchButton === null || desktopSearchButton === void 0 ? void 0 : desktopSearchButton.setAttribute("aria-label", isOpen ? "Close search" : "Open search");
     if (isOpen) {
