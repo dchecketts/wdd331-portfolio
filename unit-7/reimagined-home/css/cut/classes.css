@@ -1,6 +1,10 @@
 /* classes.css */
 /* Using vanilla CSS specificity and selectors to target elements */
 
+html, body {
+    @apply overflow-x-clip;
+}
+
 body {
     @apply bg-background text-text flex flex-col min-h-screen;
 
@@ -62,3 +66,4 @@ body {
         @apply button-link block;
     }
 }
+
