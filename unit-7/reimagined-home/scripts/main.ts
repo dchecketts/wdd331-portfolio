@@ -5,7 +5,110 @@ const mobileMenuButton = document.getElementById("mobile-menu-button");
 const mobileMenuIcon = mobileMenuButton?.querySelector("use");
 const mobileMenu = document.getElementById("menu-drawer");
 
+type Dropdown = { button: HTMLButtonElement; content: HTMLElement };
+
+function positionDesktopDropdown(dropdown: Dropdown) {
+    const panel = dropdown.content;
+    // The desktop heading contains both the title link and its SVG toggle.
+    const trigger = (dropdown.button.parentElement ?? dropdown.button).getBoundingClientRect();
+    const parent = panel.offsetParent?.getBoundingClientRect();
+    const width = panel.getBoundingClientRect().width;
+    const center = trigger.left + trigger.width / 2;
+    const left = Math.max(16, Math.min(center - width / 2, document.documentElement.clientWidth - width - 16));
+    panel.style.setProperty("--bubble-left", `${left - (parent?.left ?? 0)}px`);
+    panel.style.setProperty("--bubble-pointer", `${center - left}px`);
+}
+
+function setDropdownExpanded(dropdown: Dropdown, isExpanded: boolean) {
+    if (isExpanded && dropdown.content.classList.contains("desktop-dropdown")) {
+        positionDesktopDropdown(dropdown);
+    }
+    dropdown.button.setAttribute("aria-expanded", String(isExpanded));
+    dropdown.content.classList.toggle("is-open", isExpanded);
+    dropdown.content.inert = !isExpanded;
+    dropdown.content.setAttribute("aria-hidden", String(!isExpanded));
+}
+
+// Native buttons support Enter and Space; only one section can be expanded.
+function setupDropdowns(menu: HTMLElement | null): Dropdown[] {
+    const dropdowns: Dropdown[] = [];
+    menu?.querySelectorAll<HTMLButtonElement>(".dropdown-summary").forEach((button) => {
+        const contentId = button.getAttribute("aria-controls");
+        const content = contentId ? document.getElementById(contentId) : null;
+        if (!content) return;
+
+        const dropdown = { button, content };
+        dropdowns.push(dropdown);
+        setDropdownExpanded(dropdown, false);
+        button.addEventListener("click", () => {
+            const shouldOpen = button.getAttribute("aria-expanded") !== "true";
+            dropdowns.forEach((section) => {
+                setDropdownExpanded(section, section === dropdown && shouldOpen);
+            });
+        });
+    });
+    return dropdowns;
+}
+
+const dropdowns = setupDropdowns(mobileMenu);
+const desktopMenu = document.getElementById("wide-menu");
+const desktopDropdowns = setupDropdowns(desktopMenu);
+const desktopSearchButton = document.getElementById("desktop-search-button");
+const desktopSearchPanel = document.getElementById("desktop-search-panel");
+const desktopSearchInput = document.getElementById("desktop-search-input") as HTMLInputElement | null;
+
+function toggleDesktopSearch(isOpen: boolean) {
+    if (desktopSearchPanel) desktopSearchPanel.hidden = !isOpen;
+    desktopSearchButton?.setAttribute("aria-expanded", String(isOpen));
+    desktopSearchButton?.setAttribute("aria-label", isOpen ? "Close search" : "Open search");
+    if (isOpen) {
+        desktopDropdowns.forEach((dropdown) => setDropdownExpanded(dropdown, false));
+        desktopSearchInput?.focus();
+    }
+}
+
+desktopSearchButton?.addEventListener("click", () => {
+    toggleDesktopSearch(desktopSearchButton.getAttribute("aria-expanded") !== "true");
+});
+
+window.addEventListener("resize", () => {
+    desktopDropdowns.forEach((dropdown) => {
+        if (dropdown.button.getAttribute("aria-expanded") === "true") positionDesktopDropdown(dropdown);
+    });
+});
+
+let desktopCloseTimer: ReturnType<typeof setTimeout> | undefined;
+
+function cancelDesktopClose() {
+    clearTimeout(desktopCloseTimer);
+}
+
+desktopDropdowns.forEach((dropdown) => {
+    const item = dropdown.button.closest("li");
+    item?.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "touch") return;
+        cancelDesktopClose();
+        desktopDropdowns.forEach((section) => setDropdownExpanded(section, section === dropdown));
+    });
+    item?.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "touch") return;
+        // Allow the pointer to cross the small gap into the dropdown panel.
+        cancelDesktopClose();
+        desktopCloseTimer = setTimeout(() => setDropdownExpanded(dropdown, false), 150);
+    });
+});
+
+document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !desktopMenu?.contains(event.target)) {
+        desktopDropdowns.forEach((dropdown) => setDropdownExpanded(dropdown, false));
+        toggleDesktopSearch(false);
+    }
+});
+
 function toggleMenu(isOpen: boolean) {
+    if (!isOpen) {
+        dropdowns.forEach((dropdown) => setDropdownExpanded(dropdown, false));
+    }
     mobileMenu?.classList.toggle("translate-x-full", !isOpen);
     mobileMenu?.classList.toggle("translate-x-0", isOpen);
     if (mobileMenu) mobileMenu.inert = !isOpen;
@@ -21,6 +124,17 @@ mobileMenuButton?.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        if (desktopSearchButton?.getAttribute("aria-expanded") === "true") {
+            toggleDesktopSearch(false);
+            desktopSearchButton.focus();
+        }
+        const openDropdown = desktopDropdowns.find((dropdown) => dropdown.button.getAttribute("aria-expanded") === "true");
+        if (openDropdown) {
+            setDropdownExpanded(openDropdown, false);
+            openDropdown.button.focus();
+        }
+    }
     if (event.key === "Escape" && mobileMenuButton?.getAttribute("aria-expanded") === "true") {
         toggleMenu(false);
         mobileMenuButton?.focus();
@@ -29,5 +143,7 @@ document.addEventListener("keydown", (event) => {
 
 // Release the scroll lock if the viewport switches to the desktop layout.
 window.matchMedia("(min-width: 48rem)").addEventListener("change", (event) => {
+    toggleDesktopSearch(false);
+    desktopDropdowns.forEach((dropdown) => setDropdownExpanded(dropdown, false));
     if (event.matches) toggleMenu(false);
 });
