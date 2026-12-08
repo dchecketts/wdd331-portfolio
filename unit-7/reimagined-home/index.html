@@ -117,7 +117,7 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <div href="#" class="flex flex-col">
+                                            <div class="flex flex-col">
                                                 <a href="#" class="text-xl">The Rexburg Area</a>
                                                 <span class="text-lg text-accent-gray/90">Discover Rexburg's natural beauty and rich cultural history near BYU-Idaho.</span>
                                             </div>
@@ -163,7 +163,7 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <div href="#" class="flex flex-col">
+                                            <div class="flex flex-col">
                                                 <a href="#" class="text-xl">Academic Societies</a>
                                                 <span class="text-lg text-accent-gray/90">Academic societies offer learning and networking opportunities.</span>
                                             </div>
@@ -203,7 +203,7 @@
                                                 </a>
                                             </li>
                                             <li>
-                                                <div href="#" class="flex flex-col">
+                                                <div class="flex flex-col">
                                                     <a href="#" class="text-xl">Admissions Events</a>
                                                     <span class="text-lg text-accent-gray/90">Sign up for tours, virtual events, and more at BYU-Idaho.</span>
                                                 </div>
@@ -273,7 +273,7 @@
                                         </li>
                                         <li><span class="font-bold text-brand-500 text-xs">LIVING</span></li>
                                         <li>
-                                            <div href="#" class="flex flex-col">
+                                            <div class="flex flex-col">
                                                 <a href="#" class="text-xl">Housing</a>
                                                 <span class="text-lg text-accent-gray/90">Explore on- and off-campus housing options for students.</span>
                                             </div>
@@ -344,7 +344,7 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <div href="#" class="flex flex-col">
+                                            <div class="flex flex-col">
                                                 <a href="#" class="text-xl">Financial Aid Office</a>
                                                 <span class="text-lg text-accent-gray/90">Learn about financial aid options, including loans and grants.</span>
                                             </div>
@@ -367,14 +367,13 @@
                     <ul class="desktop-actions ml-auto flex items-center justify-end gap-2 pb-2 lg:pb-0">
                         <li><a href="#" class="block rounded-full bg-brand-500 px-4 py-2 text-sm text-white whitespace-nowrap">Apply</a></li>
                         <li><a href="#" class="block rounded-full border border-brand-500 px-4 py-2 text-sm text-brand-500 whitespace-nowrap">More Info</a></li>
-                        <li class="flex items-center gap-2">
-                            <div id="desktop-search-panel" hidden>
+                        <li class="desktop-search flex h-10 items-stretch">
+                            <div id="desktop-search-panel" inert aria-hidden="true">
                                 <label for="desktop-search-input" class="sr-only">Search the site</label>
-                                <input id="desktop-search-input" type="search" name="q" placeholder="Search…" class="w-40 rounded-full border border-accent-gray/30 bg-white px-3 py-2 text-sm dark:bg-black">
+                                <input id="desktop-search-input" type="search" name="q" placeholder="Search…" class="h-full w-full min-w-0 rounded-l-full border-2 border-accent-gray/20 bg-white px-3 text-sm dark:bg-black">
                             </div>
-                            <button id="desktop-search-button" type="button" class="flex cursor-pointer items-center gap-1 px-2 py-2 text-sm" aria-label="Open search" aria-expanded="false" aria-controls="desktop-search-panel">
-                                <svg class="aspect-square w-5" aria-hidden="true"><use href="#search-icon"/></svg>
-                                <span>Search</span>
+                            <button id="desktop-search-button" type="button" class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent-gray/20 transition-[border-top-left-radius,border-bottom-left-radius] duration-0 delay-[225ms] aria-expanded:rounded-l-none aria-expanded:delay-0 motion-reduce:transition-none" aria-label="Open search" aria-expanded="false" aria-controls="desktop-search-panel">
+                                <svg class="aspect-square w-6" aria-hidden="true"><use href="#search-icon"/></svg>
                             </button>
                         </li>
                     </ul>
@@ -435,7 +434,7 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <div href="#" class="flex flex-col">
+                                            <div class="flex flex-col">
                                                 <a href="#" class="text-xl">The Rexburg Area</a>
                                                 <span class="text-lg text-accent-gray/90">Discover Rexburg's natural beauty and rich cultural history near BYU-Idaho.</span>
                                             </div>
@@ -481,7 +480,7 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <div href="#" class="flex flex-col">
+                                            <div class="flex flex-col">
                                                 <a href="#" class="text-xl">Academic Societies</a>
                                                 <span class="text-lg text-accent-gray/90">Academic societies offer learning and networking opportunities.</span>
                                             </div>
@@ -591,7 +590,7 @@
                                         </li>
                                         <li><span class="font-bold text-brand-500 text-xs">LIVING</span></li>
                                         <li>
-                                            <div href="#" class="flex flex-col">
+                                            <div class="flex flex-col">
                                                 <a href="#" class="text-xl">Housing</a>
                                                 <span class="text-lg text-accent-gray/90">Explore on- and off-campus housing options for students.</span>
                                             </div>
@@ -662,7 +661,7 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <div href="#" class="flex flex-col">
+                                            <div class="flex flex-col">
                                                 <a href="#" class="text-xl">Financial Aid Office</a>
                                                 <span class="text-lg text-accent-gray/90">Learn about financial aid options, including loans and grants.</span>
                                             </div>

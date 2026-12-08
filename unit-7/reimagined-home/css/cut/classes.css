@@ -72,7 +72,25 @@
     }
 }
 
+#desktop-search-panel {
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: width 300ms ease, opacity 300ms ease, visibility 300ms;
+}
+
+.desktop-search.is-open {
+    #desktop-search-panel {
+        width: clamp(8rem, 14vw, 14rem);
+        opacity: 1;
+        visibility: visible;
+    }
+
+}
+
 @media (prefers-reduced-motion: reduce) {
+    #desktop-search-panel,
     #menu-drawer .dropdown-content,
     #menu-drawer .dropdown-summary svg,
     #wide-menu .dropdown-content,

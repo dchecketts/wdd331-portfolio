@@ -58,7 +58,11 @@ const desktopSearchPanel = document.getElementById("desktop-search-panel");
 const desktopSearchInput = document.getElementById("desktop-search-input") as HTMLInputElement | null;
 
 function toggleDesktopSearch(isOpen: boolean) {
-    if (desktopSearchPanel) desktopSearchPanel.hidden = !isOpen;
+    if (desktopSearchPanel) {
+        desktopSearchPanel.inert = !isOpen;
+        desktopSearchPanel.setAttribute("aria-hidden", String(!isOpen));
+        desktopSearchPanel.parentElement?.classList.toggle("is-open", isOpen);
+    }
     desktopSearchButton?.setAttribute("aria-expanded", String(isOpen));
     desktopSearchButton?.setAttribute("aria-label", isOpen ? "Close search" : "Open search");
     if (isOpen) {
