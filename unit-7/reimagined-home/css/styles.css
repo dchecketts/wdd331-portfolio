@@ -505,6 +505,9 @@
   .overflow-y-auto {
     overflow-y: auto;
   }
+  .rounded-\[20px\] {
+    border-radius: 20px;
+  }
   .rounded-full {
     border-radius: calc(infinity * 1px);
   }
@@ -756,12 +759,12 @@
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
-  .delay-\[225ms\] {
-    transition-delay: 225ms;
+  .delay-\[150ms\] {
+    transition-delay: 150ms;
   }
-  .duration-0 {
-    --tw-duration: 0ms;
-    transition-duration: 0ms;
+  .duration-150 {
+    --tw-duration: 150ms;
+    transition-duration: 150ms;
   }
   .duration-300 {
     --tw-duration: 300ms;
