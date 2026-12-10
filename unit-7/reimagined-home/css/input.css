@@ -1,9 +1,28 @@
 @import "tailwindcss";
+/* Honor the saved choice as well as the operating system's color scheme. */
+@custom-variant dark {
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:not(:has(input[name="theme-preference"][value="light"]:checked)) *) {
+            @slot;
+        }
+    }
+    &:where(:root:has(input[name="theme-preference"][value="dark"]:checked) *) {
+        @slot;
+    }
+}
 /* From unit-7/reimagined-home -> npx @tailwindcss/cli -i ./css/input.css -o ./css/styles.css --watch */
 
 @layer base {
     :root {
         @apply scheme-light-dark;
+    }
+
+    :root:has(input[name="theme-preference"][value="light"]:checked) {
+        color-scheme: light;
+    }
+
+    :root:has(input[name="theme-preference"][value="dark"]:checked) {
+        color-scheme: dark;
     }
 }
 
@@ -24,5 +43,5 @@
 
 #video-carousel {
     @apply min-h-2;
-    background-color: light-dark(black, white);
+    /* background-color: light-dark(black, white); */
 }

@@ -5,7 +5,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Brigham Young University-Idaho</title>
         <link rel="stylesheet" href="css/styles.css">
+        <script src="../../js/theme-preference.js"></script>
+        <script src="./scripts/icon-morph.js" defer></script>
         <script src="./scripts/main.js" defer></script>
+        <script src="./scripts/video-controls.js" defer></script>
     </head>
     <body>
 
@@ -49,6 +52,16 @@
         <symbol id="dark-mode-icon" viewBox="0 0 24 24">
             <path d="M12,21q-3.75,0-6.38-2.63T3,12T5.63,5.63T12,3q0.35,0 0.69,0.02q0.34,0.02 0.66,0.07q-1.03,0.73-1.64,1.89T11.1,7.5q0,2.25 1.57,3.82T16.5,12.9q1.38,0 2.53-0.61t1.88-1.64q0.05,0.33 0.07,0.66T21,12q0,3.75-2.63,6.38T12,21Zm0-2q2.2,0 3.95-1.21t2.55-3.16q-0.5,0.13-1,0.2t-1,0.08q-3.07,0-5.24-2.16Q9.1,10.58 9.1,7.5q0-0.5 0.08-1t0.2-1Q7.43,6.3 6.21,8.05T5,12q0,2.9 2.05,4.95T12,19Zm-0.25-6.75Z" fill="currentColor"/>
         </symbol>
+        <symbol id="play-icon" viewBox="0 0 24 24"><path d="M8,19V5l11,7L8,19Zm2-7Zm0,3.35L15.25,12L10,8.65v6.7Z" fill="currentColor"/></symbol>
+        <symbol id="pause-icon" viewBox="0 0 24 24">
+            <path d="M13,19V5h6V19H13ZM5,19V5h6V19H5Zm10-2h2V7H15V17ZM7,17H9V7H7V17ZM7,7V17V7Zm8,0V17V7Z" fill="currentColor"/>
+        </symbol>
+        <symbol id="volume-off-icon" viewBox="0 0 24 24"><path d="M19.8,22.6l-3.02-3.03q-0.63,0.4-1.33,0.69T14,20.73V18.68q0.35-0.13 0.69-0.25q0.34-0.13 0.64-0.3L12,14.8V20L7,15H3V9H6.2L1.4,4.2L2.8,2.8L21.2,21.2l-1.4,1.4Zm-0.2-5.8l-1.45-1.45q0.42-0.78 0.64-1.63T19,11.98q0-2.35-1.38-4.2Q16.25,5.93 14,5.27V3.22q3.1,0.7 5.05,3.14T21,11.98q0,1.32-0.36,2.55T19.6,16.8Zm-3.35-3.35L14,11.2V7.95Q15.18,8.5 15.84,9.6T16.5,12q0,0.38-0.06,0.74t-0.19,0.71ZM12,9.2L9.4,6.6L12,4V9.2Zm-2,5.95V12.8L8.2,11H5v2H7.85L10,15.15ZM9.1,11.9Z" fill="currentColor"/></symbol>
+        <symbol id="volume-up-icon" viewBox="0 0 24 24">
+            <path d="M14,20.73V18.68q2.25-0.65 3.63-2.5T19,11.98t-1.38-4.2Q16.25,5.93 14,5.27V3.22q3.1,0.7 5.05,3.14T21,11.98t-1.95,5.61T14,20.73ZM3,15V9H7l5-5V20L7,15H3Zm11,1V7.95Q15.18,8.5 15.84,9.6T16.5,12q0,1.27-0.66,2.36T14,16ZM10,8.85L7.85,11H5v2H7.85L10,15.15V8.85ZM7.5,12Z" fill="currentColor"/>
+        </symbol>
+        <symbol id="fullscreen-icon" viewBox="0 0 24 24"><path d="M3,21V16H5v3H8v2H3Zm13,0V19h3V16h2v5H16ZM3,8V3H8V5H5V8H3ZM19,8V5H16V3h5V8H19Z" fill="currentColor"/></symbol>
+        <symbol id="fullscreen-exit-icon" viewBox="0 0 24 24"><path d="M6,21V18H3V16H8v5H6Zm10,0V16h5v2H18v3H16ZM3,8V6H6V3H8V8H3ZM16,8V3h2V6h3V8H16Z" fill="currentColor"/></symbol>
         <!-- more symbols -->
     </svg>
 
@@ -68,7 +81,7 @@
                 </ul>
             </nav>
 
-            <div id="main-nav" class="flex justify-between px-3">
+            <div id="main-nav" class="flex justify-between px-3 md:relative">
 
                 <a href="#" id="logo" class="block w-20 h-20 shrink-0 overflow-hidden">
                     <img
@@ -687,6 +700,12 @@
                     </nav>
 
             </div>
+            <aside id="portfolio-disclaimer" aria-label="Student portfolio disclaimer">
+                <p>This is a student portfolio project, not an official campus website. Visit <a href="https://www.byui.edu/">byui.edu</a> for the official BYU-Idaho website.</p>
+                <button id="close-portfolio-disclaimer" type="button" aria-label="Close student portfolio disclaimer">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#close-icon"/></svg>
+                </button>
+            </aside>
         </header>
 
         <main>
@@ -761,14 +780,65 @@
 
             </section>
 
-            <section id="video-carousel">
-                <ul>
-                    <li></li>
-                    <li></li>
-                    <li></li>
-                    <li></li>
-                    <li></li>
+            <section id="video-carousel" class="py-15 px-5 text-black dark:text-white ">
+                <div class="flex flex-col gap-3 items-center">
+                    <h2 class="text-4xl text-center">Hear What Students Are Saying</h2>
+                    <div class="p-0.5 bg-brand-500 min-w-40"></div>
+                    <p class="text-justify">93% of graduating students say they would choose BYU-Idaho again. Hear how BYUI shaped their faith, learning, and future.</p>
+                </div>
+                <template id="video-controls-template">
+                    <div class="video-controls" role="group" aria-label="Video controls">
+                        <button type="button" data-video-play aria-label="Play video" title="Play video">
+                            <svg data-active="true" data-icon="play" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#play-icon"/></svg>
+                            <svg data-active="false" data-icon="pause" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#pause-icon"/></svg>
+                        </button>
+                        <span data-video-remaining aria-label="Remaining time unavailable">--:--</span>
+                        <button type="button" data-video-mute aria-label="Unmute video" title="Unmute video">
+                            <svg data-active="true" data-icon="muted" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#volume-off-icon"/></svg>
+                            <svg data-active="false" data-icon="volume" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#volume-up-icon"/></svg>
+                        </button>
+                        <button type="button" data-video-fullscreen aria-label="Enter fullscreen" title="Enter fullscreen">
+                            <svg data-active="true" data-icon="fullscreen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fullscreen-icon"/></svg>
+                            <svg data-active="false" data-icon="exit-fullscreen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fullscreen-exit-icon"/></svg>
+                        </button>
+                    </div>
+                </template>
+                <div class="video-carousel-shell">
+                    <button type="button" id="carousel-previous" class="carousel-arrow" aria-label="Previous video" aria-controls="carousel-content">&larr;</button>
+                <ul id="carousel-content" aria-label="Student stories">
+                    <li class="video-card">
+                        <video width="720" height="1280" controls muted playsinline preload="metadata" poster="images/video-posters/daniel-rubio.jpg" aria-label="Daniel Rubio student story">
+                            <source src="https://brightspotcdn.byui.edu/38/dd/2f316fdd49399b8bbca0ef970dd0/251007-danielrubio-v3-1.mp4" type="video/mp4">
+                            Your browser does not support embedded video. <a href="https://brightspotcdn.byui.edu/38/dd/2f316fdd49399b8bbca0ef970dd0/251007-danielrubio-v3-1.mp4">Watch Daniel Rubio's story</a>.
+                        </video>
+                    </li>
+                    <li class="video-card">
+                        <video width="720" height="1280" controls muted playsinline preload="metadata" poster="images/video-posters/emily-joyner.jpg" aria-label="Emily Joyner student story">
+                            <source src="https://brightspotcdn.byui.edu/e6/45/22657d164e988cde06d8d58d4196/250918-emilyjoyner-website-v1-1.mp4" type="video/mp4">
+                            Your browser does not support embedded video. <a href="https://brightspotcdn.byui.edu/e6/45/22657d164e988cde06d8d58d4196/250918-emilyjoyner-website-v1-1.mp4">Watch Emily Joyner's story</a>.
+                        </video>
+                    </li>
+                    <li class="video-card">
+                        <video width="720" height="1280" controls muted playsinline preload="metadata" poster="images/video-posters/mitchell.jpg" aria-label="Mitchell student story">
+                            <source src="https://brightspotcdn.byui.edu/6f/7e/7732380a4a1e96ed70c0f17ba198/251007-mitchell-v3-1.mp4" type="video/mp4">
+                            Your browser does not support embedded video. <a href="https://brightspotcdn.byui.edu/6f/7e/7732380a4a1e96ed70c0f17ba198/251007-mitchell-v3-1.mp4">Watch Mitchell's story</a>.
+                        </video>
+                    </li>
+                    <li class="video-card">
+                        <video width="720" height="1280" controls muted playsinline preload="metadata" poster="images/video-posters/brittany.jpg" aria-label="Brittany student story">
+                            <source src="https://brightspotcdn.byui.edu/e6/85/a2c60d92480a9d3157dc7bb50c30/251007-brittany-v2.mp4" type="video/mp4">
+                            Your browser does not support embedded video. <a href="https://brightspotcdn.byui.edu/e6/85/a2c60d92480a9d3157dc7bb50c30/251007-brittany-v2.mp4">Watch Brittany's story</a>.
+                        </video>
+                    </li>
+                    <li class="video-card">
+                        <video width="720" height="1280" controls muted playsinline preload="metadata" poster="images/video-posters/chris-taylor.jpg" aria-label="Chris Taylor student story">
+                            <source src="https://brightspotcdn.byui.edu/c9/8b/d955d7774c8bbab2e4444cd21a4f/260112-christaylor-v1-compressed.mp4" type="video/mp4">
+                            Your browser does not support embedded video. <a href="https://brightspotcdn.byui.edu/c9/8b/d955d7774c8bbab2e4444cd21a4f/260112-christaylor-v1-compressed.mp4">Watch Chris Taylor's story</a>.
+                        </video>
+                    </li>
                 </ul>
+                    <button type="button" id="carousel-next" class="carousel-arrow" aria-label="Next video" aria-controls="carousel-content">&rarr;</button>
+                </div>
             </section>
 
             <section id="activity-content" class="content-section bg-accent-gray/10 py-10 md:px-10 md:py-15">
@@ -879,6 +949,7 @@
                     </div>
             </section>
         </main>
+
         <footer>
             <div id="top-footer" class="bg-brand-500 flex flex-col items-center py-10 gap-5 text-white text-xl md:flex-row md:px-10 md:w-full md:items-start">
                 <a href="#" class="md:mr-10"><img src="https://brightspotcdn.byui.edu/05/03/49af98c440f3b6174c307b9005a0/byu-i-footer-logo.svg" alt="Brigham Young University-Idaho Logo"></a>
@@ -948,5 +1019,35 @@
                 </ul>
             </div>
         </footer>
+        <dialog id="video-modal" aria-label="Student story video">
+            <button type="button" class="video-modal-close" aria-label="Close video">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#close-icon"/></svg>
+            </button>
+        </dialog>
+        <div id="floating-theme" class="theme-menu">
+            <button id="theme-toggle" type="button" aria-label="Choose color scheme" title="Choose color scheme" aria-expanded="false" aria-controls="theme-options">
+                <svg data-theme-icon="light" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#light-mode-icon"/></svg>
+                <svg data-theme-icon="system" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#settings-icon"/></svg>
+                <svg data-theme-icon="dark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#dark-mode-icon"/></svg>
+            </button>
+            <fieldset id="theme-options" inert>
+                <legend>Color scheme</legend>
+                <label title="Light">
+                    <input type="radio" name="theme-preference" value="light">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#light-mode-icon"/></svg>
+                    <span class="sr-only">Light</span>
+                </label>
+                <label title="System">
+                    <input type="radio" name="theme-preference" value="system">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#settings-icon"/></svg>
+                    <span class="sr-only">System</span>
+                </label>
+                <label title="Dark">
+                    <input type="radio" name="theme-preference" value="dark">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#dark-mode-icon"/></svg>
+                    <span class="sr-only">Dark</span>
+                </label>
+            </fieldset>
+        </div>
     </body>
 </html>

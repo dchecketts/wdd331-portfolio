@@ -3,18 +3,71 @@ let connected = "Typescript file compiled and connected to page";
 console.log(connected);
 const mobileMenuButton = document.getElementById("mobile-menu-button");
 const mobileMenu = document.getElementById("menu-drawer");
+const themeMenu = document.querySelector("#floating-theme");
+const themeToggle = themeMenu?.querySelector("button");
+const themeOptions = themeMenu?.querySelector("fieldset");
+function selectedThemeSymbol() {
+    const mode = document.querySelector('input[name="theme-preference"]:checked')?.value;
+    return mode === "light" ? "light-mode-icon" : mode === "dark" ? "dark-mode-icon" : "settings-icon";
+}
+const morphThemeIcon = themeToggle ? window.createSpriteMorphIcon(themeToggle, selectedThemeSymbol(), 24) : null;
+document.addEventListener("DOMContentLoaded", () => morphThemeIcon?.(selectedThemeSymbol()));
+function setThemeMenuOpen(isOpen) {
+    themeMenu?.classList.toggle("is-open", isOpen);
+    themeToggle?.setAttribute("aria-expanded", String(isOpen));
+    if (themeOptions)
+        themeOptions.inert = !isOpen;
+}
+themeToggle?.addEventListener("click", () => {
+    setThemeMenuOpen(!themeMenu?.classList.contains("is-open"));
+});
+themeMenu?.addEventListener("change", () => {
+    morphThemeIcon?.(selectedThemeSymbol());
+    setThemeMenuOpen(false);
+    themeToggle?.focus();
+});
+document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !themeMenu?.contains(event.target)) {
+        setThemeMenuOpen(false);
+    }
+});
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && themeMenu?.classList.contains("is-open")) {
+        setThemeMenuOpen(false);
+        themeToggle?.focus();
+        event.preventDefault();
+    }
+});
+const portfolioDisclaimer = document.getElementById("portfolio-disclaimer");
+const disclaimerStorageKey = "reimagined-home-disclaimer-dismissed";
+try {
+    if (portfolioDisclaimer && localStorage.getItem(disclaimerStorageKey) === "true") {
+        portfolioDisclaimer.hidden = true;
+    }
+}
+catch {
+    // The disclaimer stays available when browser storage is blocked.
+}
+document.getElementById("close-portfolio-disclaimer")?.addEventListener("click", () => {
+    if (portfolioDisclaimer)
+        portfolioDisclaimer.hidden = true;
+    try {
+        localStorage.setItem(disclaimerStorageKey, "true");
+    }
+    catch {
+        // Dismissal still works for this visit without storage.
+    }
+});
 const scrollResetRequests = new WeakMap();
 function positionDesktopDropdown(dropdown) {
-    var _a;
-    var _b, _c;
     const panel = dropdown.content;
     // The desktop heading contains both the title link and its SVG toggle.
-    const trigger = ((_b = dropdown.button.parentElement) !== null && _b !== void 0 ? _b : dropdown.button).getBoundingClientRect();
-    const parent = (_a = panel.offsetParent) === null || _a === void 0 ? void 0 : _a.getBoundingClientRect();
+    const trigger = (dropdown.button.parentElement ?? dropdown.button).getBoundingClientRect();
+    const parent = panel.offsetParent?.getBoundingClientRect();
     const width = panel.getBoundingClientRect().width;
     const center = trigger.left + trigger.width / 2;
     const left = Math.max(16, Math.min(center - width / 2, document.documentElement.clientWidth - width - 16));
-    panel.style.setProperty("--bubble-left", `${left - ((_c = parent === null || parent === void 0 ? void 0 : parent.left) !== null && _c !== void 0 ? _c : 0)}px`);
+    panel.style.setProperty("--bubble-left", `${left - (parent?.left ?? 0)}px`);
     panel.style.setProperty("--bubble-pointer", `${center - left}px`);
 }
 function setDropdownExpanded(dropdown, isExpanded) {
@@ -44,7 +97,7 @@ function setDropdownExpanded(dropdown, isExpanded) {
 // Native buttons support Enter and Space; only one section can be expanded.
 function setupDropdowns(menu) {
     const dropdowns = [];
-    menu === null || menu === void 0 ? void 0 : menu.querySelectorAll(".dropdown-summary").forEach((button) => {
+    menu?.querySelectorAll(".dropdown-summary").forEach((button) => {
         const contentId = button.getAttribute("aria-controls");
         const content = contentId ? document.getElementById(contentId) : null;
         if (!content)
@@ -68,20 +121,19 @@ const desktopSearchButton = document.getElementById("desktop-search-button");
 const desktopSearchPanel = document.getElementById("desktop-search-panel");
 const desktopSearchInput = document.getElementById("desktop-search-input");
 function toggleDesktopSearch(isOpen) {
-    var _a;
     if (desktopSearchPanel) {
         desktopSearchPanel.inert = !isOpen;
         desktopSearchPanel.setAttribute("aria-hidden", String(!isOpen));
-        (_a = desktopSearchPanel.parentElement) === null || _a === void 0 ? void 0 : _a.classList.toggle("is-open", isOpen);
+        desktopSearchPanel.parentElement?.classList.toggle("is-open", isOpen);
     }
-    desktopSearchButton === null || desktopSearchButton === void 0 ? void 0 : desktopSearchButton.setAttribute("aria-expanded", String(isOpen));
-    desktopSearchButton === null || desktopSearchButton === void 0 ? void 0 : desktopSearchButton.setAttribute("aria-label", isOpen ? "Close search" : "Open search");
+    desktopSearchButton?.setAttribute("aria-expanded", String(isOpen));
+    desktopSearchButton?.setAttribute("aria-label", isOpen ? "Close search" : "Open search");
     if (isOpen) {
         desktopDropdowns.forEach((dropdown) => setDropdownExpanded(dropdown, false));
-        desktopSearchInput === null || desktopSearchInput === void 0 ? void 0 : desktopSearchInput.focus();
+        desktopSearchInput?.focus();
     }
 }
-desktopSearchButton === null || desktopSearchButton === void 0 ? void 0 : desktopSearchButton.addEventListener("click", () => {
+desktopSearchButton?.addEventListener("click", () => {
     toggleDesktopSearch(desktopSearchButton.getAttribute("aria-expanded") !== "true");
 });
 window.addEventListener("resize", () => {
@@ -96,13 +148,13 @@ function cancelDesktopClose() {
 }
 desktopDropdowns.forEach((dropdown) => {
     const item = dropdown.button.closest("li");
-    item === null || item === void 0 ? void 0 : item.addEventListener("pointerenter", (event) => {
+    item?.addEventListener("pointerenter", (event) => {
         if (event.pointerType === "touch")
             return;
         cancelDesktopClose();
         desktopDropdowns.forEach((section) => setDropdownExpanded(section, section === dropdown));
     });
-    item === null || item === void 0 ? void 0 : item.addEventListener("pointerleave", (event) => {
+    item?.addEventListener("pointerleave", (event) => {
         if (event.pointerType === "touch")
             return;
         // Allow the pointer to cross the small gap into the dropdown panel.
@@ -111,7 +163,7 @@ desktopDropdowns.forEach((dropdown) => {
     });
 });
 document.addEventListener("click", (event) => {
-    if (event.target instanceof Node && !(desktopMenu === null || desktopMenu === void 0 ? void 0 : desktopMenu.contains(event.target))) {
+    if (event.target instanceof Node && !desktopMenu?.contains(event.target)) {
         desktopDropdowns.forEach((dropdown) => setDropdownExpanded(dropdown, false));
         toggleDesktopSearch(false);
     }
@@ -120,21 +172,21 @@ function toggleMenu(isOpen) {
     if (!isOpen) {
         dropdowns.forEach((dropdown) => setDropdownExpanded(dropdown, false));
     }
-    mobileMenu === null || mobileMenu === void 0 ? void 0 : mobileMenu.classList.toggle("translate-x-full", !isOpen);
-    mobileMenu === null || mobileMenu === void 0 ? void 0 : mobileMenu.classList.toggle("translate-x-0", isOpen);
+    mobileMenu?.classList.toggle("translate-x-full", !isOpen);
+    mobileMenu?.classList.toggle("translate-x-0", isOpen);
     if (mobileMenu)
         mobileMenu.inert = !isOpen;
-    mobileMenuButton === null || mobileMenuButton === void 0 ? void 0 : mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
-    mobileMenuButton === null || mobileMenuButton === void 0 ? void 0 : mobileMenuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    mobileMenuButton?.setAttribute("aria-expanded", String(isOpen));
+    mobileMenuButton?.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     // Lock only the viewport; locking body changes the sticky header's scroll container.
     document.documentElement.classList.toggle("overflow-hidden", isOpen);
 }
-mobileMenuButton === null || mobileMenuButton === void 0 ? void 0 : mobileMenuButton.addEventListener("click", () => {
+mobileMenuButton?.addEventListener("click", () => {
     toggleMenu(mobileMenuButton.getAttribute("aria-expanded") !== "true");
 });
 document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-        if ((desktopSearchButton === null || desktopSearchButton === void 0 ? void 0 : desktopSearchButton.getAttribute("aria-expanded")) === "true") {
+        if (desktopSearchButton?.getAttribute("aria-expanded") === "true") {
             toggleDesktopSearch(false);
             desktopSearchButton.focus();
         }
@@ -144,9 +196,9 @@ document.addEventListener("keydown", (event) => {
             openDropdown.button.focus();
         }
     }
-    if (event.key === "Escape" && (mobileMenuButton === null || mobileMenuButton === void 0 ? void 0 : mobileMenuButton.getAttribute("aria-expanded")) === "true") {
+    if (event.key === "Escape" && mobileMenuButton?.getAttribute("aria-expanded") === "true") {
         toggleMenu(false);
-        mobileMenuButton === null || mobileMenuButton === void 0 ? void 0 : mobileMenuButton.focus();
+        mobileMenuButton?.focus();
     }
 });
 // Release the scroll lock if the viewport switches to the desktop layout.
