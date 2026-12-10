@@ -1,6 +1,187 @@
 /* classes.css */
 /* Using vanilla CSS specificity and selectors to target elements */
 
+#floating-theme {
+    @apply fixed z-50 p-1 text-white;
+    --theme-options-height: calc(var(--spacing) * 46);
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+
+    &::before {
+        @apply absolute inset-x-0 bottom-0 rounded-full bg-brand-500 shadow-lg;
+        content: "";
+        height: 100%;
+        pointer-events: none;
+        transition: height 220ms ease;
+    }
+
+    #theme-toggle {
+        @apply relative flex size-14 cursor-pointer list-none items-center justify-center rounded-full hover:bg-brand-600;
+
+        [data-morph-icon] {
+            @apply pointer-events-none absolute inset-0 m-auto;
+        }
+    }
+
+    fieldset {
+        @apply absolute right-0 bottom-full flex w-full flex-col items-center gap-1 p-1;
+        height: var(--theme-options-height);
+        clip-path: inset(100% 0 0);
+        opacity: 0;
+        visibility: hidden;
+        transition: clip-path 220ms ease, opacity 180ms ease, visibility 220ms;
+        pointer-events: none;
+    }
+
+    &.is-open {
+        &::before {
+            height: calc(100% + var(--theme-options-height));
+        }
+
+        fieldset {
+            clip-path: inset(-4px);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::before, fieldset {
+            transition: none;
+        }
+    }
+
+    legend {
+        @apply sr-only;
+    }
+
+    label {
+        @apply relative flex size-14 cursor-pointer items-center justify-center rounded-full hover:bg-brand-600;
+
+        &:has(input:checked) {
+            @apply bg-white text-brand-500;
+        }
+    }
+
+    input {
+        @apply sr-only;
+    }
+
+    #theme-toggle:focus-visible, label:has(input:focus-visible) {
+        @apply outline-2 outline-offset-2 outline-white;
+    }
+}
+
+#carousel-content {
+    @apply relative m-0 flex min-w-0 items-start gap-6 overflow-x-auto snap-x snap-mandatory py-6;
+    scrollbar-width: none;
+    overflow-anchor: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    > li {
+        @apply relative shrink-0 snap-start overflow-hidden rounded-2xl bg-black shadow-lg;
+        width: min(100%, 24rem);
+    }
+
+    video {
+        @apply block h-auto w-full;
+    }
+}
+
+.video-carousel-shell {
+    @apply grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 md:gap-4;
+}
+
+.carousel-arrow {
+    @apply flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-brand-500 text-2xl text-white hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:size-12;
+}
+
+.video-controls {
+    @apply absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border border-brand-500/20 bg-white p-1 text-brand-500 shadow-lg;
+
+    button {
+        @apply relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-brand-500/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-default disabled:opacity-40;
+    }
+
+    [data-icon], [data-morph-icon] {
+        @apply pointer-events-none absolute inset-0 m-auto;
+    }
+
+    [data-icon][data-active="false"] {
+        display: none;
+    }
+
+    [data-video-remaining] {
+        @apply min-w-14 text-center text-sm tabular-nums;
+    }
+
+}
+
+.video-card.is-expanded {
+    @apply relative flex h-full w-full max-w-none items-center justify-center overflow-hidden rounded-none bg-black;
+
+    video {
+        @apply block h-full w-full object-contain;
+    }
+}
+
+html.video-modal-open {
+    overflow: hidden;
+}
+
+#video-modal {
+    @apply m-auto overflow-hidden rounded-2xl border-0 bg-black p-0 text-white shadow-xl;
+    --modal-width: min(90vw, 70rem, calc(88dvh * var(--video-ratio, 0.5625)));
+    width: var(--modal-width);
+    height: calc(var(--modal-width) / var(--video-ratio, 0.5625));
+    aspect-ratio: var(--video-ratio, 0.5625);
+    max-width: 100dvw;
+    max-height: 100dvh;
+
+    &::backdrop {
+        @apply bg-black/80 backdrop-blur-sm;
+    }
+
+    .video-modal-close {
+        @apply absolute right-3 top-3 z-10 flex size-11 cursor-pointer items-center justify-center rounded-full bg-black/75 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white;
+    }
+
+    @media (width < 48rem) {
+        @apply m-0 h-dvh w-full max-w-none rounded-none border-0;
+        .video-controls {
+            bottom: max(1rem, env(safe-area-inset-bottom));
+        }
+    }
+}
+
+#video-modal:fullscreen {
+    @apply flex h-full w-full max-w-none items-center justify-center rounded-none bg-black;
+}
+
+#portfolio-disclaimer {
+    @apply flex items-center justify-between gap-3 border-t border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950 md:px-5;
+
+    &[hidden] {
+        display: none;
+    }
+
+    a {
+        @apply font-bold underline underline-offset-2 hover:no-underline;
+    }
+
+    button {
+        @apply flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-amber-100;
+    }
+
+    a:focus-visible, button:focus-visible {
+        @apply outline-2 outline-offset-2 outline-amber-950;
+    }
+}
+
 #menu-drawer, #wide-menu {
     .dropdown-content {
         @apply grid grid-rows-[0fr] opacity-0 invisible;

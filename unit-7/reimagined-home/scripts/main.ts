@@ -4,6 +4,62 @@ console.log(connected);
 const mobileMenuButton = document.getElementById("mobile-menu-button");
 const mobileMenu = document.getElementById("menu-drawer");
 
+const themeMenu = document.querySelector<HTMLElement>("#floating-theme");
+const themeToggle = themeMenu?.querySelector("button");
+const themeOptions = themeMenu?.querySelector("fieldset");
+interface Window {
+    createSpriteMorphIcon: (button: HTMLElement, initialId: string, size?: number) => (id: string) => void;
+}
+function selectedThemeSymbol() {
+    const mode = document.querySelector<HTMLInputElement>('input[name="theme-preference"]:checked')?.value;
+    return mode === "light" ? "light-mode-icon" : mode === "dark" ? "dark-mode-icon" : "settings-icon";
+}
+const morphThemeIcon = themeToggle ? window.createSpriteMorphIcon(themeToggle, selectedThemeSymbol(), 24) : null;
+document.addEventListener("DOMContentLoaded", () => morphThemeIcon?.(selectedThemeSymbol()));
+function setThemeMenuOpen(isOpen: boolean) {
+    themeMenu?.classList.toggle("is-open", isOpen);
+    themeToggle?.setAttribute("aria-expanded", String(isOpen));
+    if (themeOptions) themeOptions.inert = !isOpen;
+}
+themeToggle?.addEventListener("click", () => {
+    setThemeMenuOpen(!themeMenu?.classList.contains("is-open"));
+});
+themeMenu?.addEventListener("change", () => {
+    morphThemeIcon?.(selectedThemeSymbol());
+    setThemeMenuOpen(false);
+    themeToggle?.focus();
+});
+document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !themeMenu?.contains(event.target)) {
+        setThemeMenuOpen(false);
+    }
+});
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && themeMenu?.classList.contains("is-open")) {
+        setThemeMenuOpen(false);
+        themeToggle?.focus();
+        event.preventDefault();
+    }
+});
+
+const portfolioDisclaimer = document.getElementById("portfolio-disclaimer");
+const disclaimerStorageKey = "reimagined-home-disclaimer-dismissed";
+try {
+    if (portfolioDisclaimer && localStorage.getItem(disclaimerStorageKey) === "true") {
+        portfolioDisclaimer.hidden = true;
+    }
+} catch {
+    // The disclaimer stays available when browser storage is blocked.
+}
+document.getElementById("close-portfolio-disclaimer")?.addEventListener("click", () => {
+    if (portfolioDisclaimer) portfolioDisclaimer.hidden = true;
+    try {
+        localStorage.setItem(disclaimerStorageKey, "true");
+    } catch {
+        // Dismissal still works for this visit without storage.
+    }
+});
+
 type Dropdown = { button: HTMLButtonElement; content: HTMLElement };
 const scrollResetRequests = new WeakMap<HTMLElement, object>();
 
