@@ -22,7 +22,5 @@
 }
 
 @utility image-container {
-    width: 100%;
-    height: 256px;
-    background-color: var(--color-background);
+    @apply w-full h-[256px] bg-background;
 }

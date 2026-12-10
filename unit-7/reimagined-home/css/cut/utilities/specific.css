@@ -6,9 +6,7 @@
 }
 
 @utility fading-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    @apply w-full h-full object-cover;
 
     /* The mask makes the top transparent, letting the container background show through, allowing the dark theme gradient to affect the image */
     -webkit-mask-image: linear-gradient(to top, black 70%, transparent 100%);

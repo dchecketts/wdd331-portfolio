@@ -3,7 +3,7 @@
 
 @layer base {
     :root {
-        color-scheme: light dark;
+        @apply scheme-light-dark;
     }
 }
 
@@ -23,6 +23,6 @@
 
 
 #video-carousel {
+    @apply min-h-2;
     background-color: light-dark(black, white);
-    min-height: 0.50rem;
 }
