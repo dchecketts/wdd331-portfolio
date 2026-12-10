@@ -226,14 +226,14 @@
                                                     <span class="text-lg text-accent-gray/90">Find your Admissions Representative based on your location.</span>
                                                 </a>
                                             </li>
-                                            <li class="bg-accent-gray/30 flex flex-col justify-center py-3 px-4 rounded-lg">
-                                                <a href="#">
-                                                    <img src="https://brightspotcdn.byui.edu/dims4/default/e44f725/2147483647/strip/true/crop/500x500+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F42%2Fbf%2F7f5f8601482fa7b1ac1e8a93a482%2Fapply-promo-nav-image.png" alt="Two students smiling as they exit a building" class="aspect-square w-50 rounded-lg overflow-hidden">
-                                                    <div class="py-3 flex flex-col gap-3">
+                                            <li class="bg-accent-gray/30 w-160 max-w-full mt-2 py-3 px-4 rounded-lg">
+                                                <a href="#" class="grid grid-cols-[12.5rem_minmax(0,1fr)] items-start gap-6">
+                                                    <img src="https://brightspotcdn.byui.edu/dims4/default/e44f725/2147483647/strip/true/crop/500x500+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F42%2Fbf%2F7f5f8601482fa7b1ac1e8a93a482%2Fapply-promo-nav-image.png" alt="Two students smiling as they exit a building" class="size-50 object-cover rounded-lg overflow-hidden">
+                                                    <div class="min-w-0 flex flex-col gap-3">
                                                         <span class="font-bold whitespace-nowrap">Apply Now</span>
                                                         <p class="text-sm"><span class="font-bold whitespace-nowrap">Easy and free!</span> Fill out our application in as little as 10 minutes and then meet with your Church leaders. No application fee. No essays. No worries.</p>
+                                                        <span class="text-lg arrow-link"><span>Apply</span><span>&RightArrow;</span></span>
                                                     </div>
-                                                    <a href="#" class="text-lg arrow-link mb-3"><span>Apply</span><span>&RightArrow;</span></a>
                                                 </a>
                                             </li>
                                         </ul>
@@ -349,14 +349,14 @@
                                                 <span class="text-lg text-accent-gray/90">Learn about financial aid options, including loans and grants.</span>
                                             </div>
                                         </li>
-                                        <li class="bg-accent-gray/30 flex flex-col justify-center py-3 px-4 rounded-lg">
-                                            <a href="#">
-                                                <img src="https://brightspotcdn.byui.edu/dims4/default/f36eaa3/2147483647/strip/true/crop/250x250+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F35%2F2c%2F9d13614a487ca2a0e488c1dfadbc%2Fbyui-giving-page-assets-0004-returned-missionary-scholarship.jpg" alt="A student stands smiling while wearing a suit" class="aspect-square w-50 rounded-lg overflow-hidden">
-                                                <div class="py-3 flex flex-col gap-3">
+                                        <li class="bg-accent-gray/30 w-160 max-w-full mt-2 py-3 px-4 rounded-lg">
+                                            <a href="#" class="grid grid-cols-[12.5rem_minmax(0,1fr)] items-start gap-6">
+                                                <img src="https://brightspotcdn.byui.edu/dims4/default/f36eaa3/2147483647/strip/true/crop/250x250+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F35%2F2c%2F9d13614a487ca2a0e488c1dfadbc%2Fbyui-giving-page-assets-0004-returned-missionary-scholarship.jpg" alt="A student stands smiling while wearing a suit" class="size-50 object-cover rounded-lg overflow-hidden">
+                                                <div class="min-w-0 flex flex-col gap-3">
                                                     <span class="font-bold whitespace-nowrap">Scholarships for New Students</span>
                                                     <p class="text-sm">All-new scholarships are available for new freshman and returned missionaries. See what you might quality for.</p>
+                                                    <span class="text-lg arrow-link"><span>New Scholarships</span><span>&RightArrow;</span></span>
                                                 </div>
-                                                <a href="#" class="text-lg arrow-link mb-3"><span>New Scholarships</span><span>&RightArrow;</span></a>
                                             </a>
                                         </li>
                                     </ul>
@@ -381,11 +381,14 @@
 
                 <button id="mobile-menu-button" class="md:hidden" type="button" aria-label="Open menu" aria-controls="menu-drawer" aria-expanded="false">
                     <svg class="aspect-square w-10" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <use href="#menu-icon"/>
+                        <!-- Match the sprite's menu bars and rotate them into its close shape. -->
+                        <rect class="menu-icon-top" x="3" y="6" width="18" height="2" fill="currentColor"/>
+                        <rect class="menu-icon-middle" x="3" y="11" width="18" height="2" fill="currentColor"/>
+                        <rect class="menu-icon-bottom" x="3" y="16" width="18" height="2" fill="currentColor"/>
                     </svg>
                 </button>
 
-                    <nav id="menu-drawer" class="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto md:hidden flex flex-col items-center translate-x-full transition-transform duration-300 ease-out bg-white dark:bg-black py-3" inert>
+                    <nav id="menu-drawer" class="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto md:hidden flex flex-col items-center translate-x-full transition-transform duration-200 ease-out bg-white dark:bg-black py-3" inert>
 
                         <div class="flex flex-col gap-3">
                             <div class="flex h-10">

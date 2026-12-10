@@ -2,8 +2,8 @@
 let connected = "Typescript file compiled and connected to page";
 console.log(connected);
 const mobileMenuButton = document.getElementById("mobile-menu-button");
-const mobileMenuIcon = mobileMenuButton === null || mobileMenuButton === void 0 ? void 0 : mobileMenuButton.querySelector("use");
 const mobileMenu = document.getElementById("menu-drawer");
+const scrollResetRequests = new WeakMap();
 function positionDesktopDropdown(dropdown) {
     var _a;
     var _b, _c;
@@ -18,6 +18,9 @@ function positionDesktopDropdown(dropdown) {
     panel.style.setProperty("--bubble-pointer", `${center - left}px`);
 }
 function setDropdownExpanded(dropdown, isExpanded) {
+    // Invalidate any reset waiting on an earlier close, including a rapid reopen.
+    const resetRequest = {};
+    scrollResetRequests.set(dropdown.content, resetRequest);
     if (isExpanded && dropdown.content.classList.contains("desktop-dropdown")) {
         positionDesktopDropdown(dropdown);
     }
@@ -25,6 +28,18 @@ function setDropdownExpanded(dropdown, isExpanded) {
     dropdown.content.classList.toggle("is-open", isExpanded);
     dropdown.content.inert = !isExpanded;
     dropdown.content.setAttribute("aria-hidden", String(!isExpanded));
+    if (!isExpanded) {
+        // No transitions are returned when reduced motion disables the animation.
+        const closingAnimations = dropdown.content.getAnimations();
+        Promise.all(closingAnimations.map((animation) => animation.finished.catch(() => { }))).then(() => {
+            if (scrollResetRequests.get(dropdown.content) !== resetRequest ||
+                dropdown.content.classList.contains("is-open"))
+                return;
+            const scrollContainer = dropdown.content.querySelector(".dropdown-inner");
+            if (scrollContainer)
+                scrollContainer.scrollTop = 0;
+        });
+    }
 }
 // Native buttons support Enter and Space; only one section can be expanded.
 function setupDropdowns(menu) {
@@ -111,7 +126,6 @@ function toggleMenu(isOpen) {
         mobileMenu.inert = !isOpen;
     mobileMenuButton === null || mobileMenuButton === void 0 ? void 0 : mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
     mobileMenuButton === null || mobileMenuButton === void 0 ? void 0 : mobileMenuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-    mobileMenuIcon === null || mobileMenuIcon === void 0 ? void 0 : mobileMenuIcon.setAttribute("href", isOpen ? "#close-icon" : "#menu-icon");
     // Lock only the viewport; locking body changes the sticky header's scroll container.
     document.documentElement.classList.toggle("overflow-hidden", isOpen);
 }
