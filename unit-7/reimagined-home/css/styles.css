@@ -1344,6 +1344,7 @@
     align-items: center;
     justify-content: space-between;
     gap: calc(var(--spacing) * 3);
+    overflow: hidden;
     border-top-style: var(--tw-border-style);
     border-top-width: 1px;
     border-color: var(--color-amber-300);

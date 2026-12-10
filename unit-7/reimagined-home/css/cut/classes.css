@@ -163,7 +163,7 @@ html.video-modal-open {
 }
 
 #portfolio-disclaimer {
-    @apply flex items-center justify-between gap-3 border-t border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950 md:px-5;
+    @apply flex items-center justify-between gap-3 overflow-hidden border-t border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950 md:px-5;
 
     &[hidden] {
         display: none;
