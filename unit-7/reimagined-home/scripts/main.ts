@@ -51,13 +51,35 @@ try {
 } catch {
     // The disclaimer stays available when browser storage is blocked.
 }
-document.getElementById("close-portfolio-disclaimer")?.addEventListener("click", () => {
-    if (portfolioDisclaimer) portfolioDisclaimer.hidden = true;
+document.getElementById("close-portfolio-disclaimer")?.addEventListener("click", async () => {
+    if (!portfolioDisclaimer || portfolioDisclaimer.inert) return;
     try {
         localStorage.setItem(disclaimerStorageKey, "true");
     } catch {
         // Dismissal still works for this visit without storage.
     }
+    if (portfolioDisclaimer.contains(document.activeElement)) {
+        document.getElementById("logo")?.focus({ preventScroll: true });
+    }
+    portfolioDisclaimer.inert = true;
+    const style = getComputedStyle(portfolioDisclaimer);
+    const animation = portfolioDisclaimer.animate([
+        {
+            height: `${portfolioDisclaimer.getBoundingClientRect().height}px`,
+            opacity: 1,
+            paddingTop: style.paddingTop,
+            paddingBottom: style.paddingBottom,
+            borderTopWidth: style.borderTopWidth,
+        },
+        { height: "0px", opacity: 0, paddingTop: "0px", paddingBottom: "0px", borderTopWidth: "0px" },
+    ], {
+        duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280,
+        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+        fill: "forwards",
+    });
+    await animation.finished.catch(() => {});
+    portfolioDisclaimer.hidden = true;
+    animation.cancel();
 });
 
 type Dropdown = { button: HTMLButtonElement; content: HTMLElement };
