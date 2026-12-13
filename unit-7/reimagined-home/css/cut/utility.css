@@ -1,0 +1,128 @@
+/* Shared layout and control styles. Component-specific adjustments stay in classes.css. */
+
+@utility flex-center {
+    @apply flex items-center justify-center;
+}
+
+@utility stack {
+    @apply flex flex-col;
+}
+
+@utility theme-surface {
+    @apply bg-white dark:bg-black;
+}
+
+@utility rounded-clip {
+    @apply rounded-lg overflow-hidden;
+}
+
+@utility round-control {
+    @apply flex-center cursor-pointer rounded-full;
+}
+
+@utility icon-button {
+    @apply round-control size-11;
+}
+
+@utility primary-pill {
+    @apply bg-brand-500 text-white rounded-full;
+}
+
+@utility outlined-pill {
+    @apply border border-brand-500 text-brand-500 rounded-full;
+}
+
+@utility compact-action {
+    @apply block px-4 py-2 text-sm whitespace-nowrap;
+}
+
+@utility search-field {
+    @apply min-w-0 rounded-l-full px-3 border-2 border-accent-gray/20 h-full;
+}
+
+@utility surface-card {
+    @apply theme-surface dark:text-white rounded-clip h-full;
+}
+
+@utility hover-lift {
+    @apply transition-transform duration-300 hover:scale-[1.02];
+}
+
+@utility responsive-link-list {
+    @apply stack gap-5 items-center w-fit md:flex-row md:w-full md:justify-start;
+}
+
+@utility fullscreen-frame {
+    @apply flex-center h-full w-full max-w-none rounded-none bg-black;
+}
+
+@utility overlay-icon {
+    @apply pointer-events-none absolute inset-0 m-auto;
+}
+
+/* Reusable layout, typography, visibility, button, and image utilities. */
+
+@utility alt-bg {
+    @apply bg-accent-gray/10;
+}
+
+@utility arrow-link {
+    @apply text-brand-500 hover:text-brand-600 inline-flex items-center gap-1 w-fit;
+    & span:nth-of-type(2) {
+        @apply transition-transform duration-300 w-fit;
+    }
+    &:hover span:nth-of-type(2) {
+        @apply translate-x-1 w-fit;
+    }
+}
+
+@utility content-section {
+    @apply px-5;
+}
+
+@utility image-container {
+    @apply w-full h-64 bg-background;
+}
+
+/* Reusable typography, visibility, and background helpers. */
+
+@layer utilities {
+    .small-copy {
+        @apply text-sm;
+    }
+    .visually-hidden {
+        @apply sr-only;
+    }
+    .strong-copy {
+        @apply font-bold;
+    }
+    .lead-copy {
+        @apply text-lg;
+    }
+    .muted-section {
+        @apply alt-bg;
+    }
+}
+
+/* Shared page width keeps content and quick links aligned at each breakpoint. */
+
+@utility content-width {
+    @apply mx-auto w-[min(100%-2.5rem,var(--container-content))] md:w-[min(100%-4rem,var(--container-content))];
+}
+
+/* Reusable button and image treatments. */
+
+@utility button-link {
+    @apply primary-pill px-3 py-2 my-4 text-center md:px-5;
+}
+
+@utility fading-image {
+    @apply w-full h-full object-cover;
+    /* The mask makes the top transparent, letting the container background show through, allowing the dark theme gradient to affect the image */
+    -webkit-mask-image: linear-gradient(to top, black 70%, transparent 100%);
+    mask-image: linear-gradient(to top, black 70%, transparent 100%);
+}
+
+@utility logo-image {
+    @apply aspect-square min-h-9;
+}
