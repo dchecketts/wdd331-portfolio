@@ -1,37 +1,65 @@
-/* themes.css */
-/* Using Tailwind v4 to define variables that can be used throughout other CSS documents. */
+/* Theme selection, color palette, typography, dimensions, and focus tokens. */
+
+@custom-variant dark {
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:not(:has(input[name="theme-preference"][value="light"]:checked)) *) {
+            @slot;
+        }
+    }
+    &:where(:root:has(input[name="theme-preference"][value="dark"]:checked) *) {
+        @slot;
+    }
+}
 
 @theme {
-    /* Colors */
+    /* Brand palette */
     --color-brand-500: oklch(from #006EB6 l c h);
-
-    --color-brand-50:  oklch(from var(--color-brand-500) calc(l + (1 - l) * 0.92) calc(c * 0.15) h);
+    --color-brand-50: oklch(from var(--color-brand-500) calc(l + (1 - l) * 0.92) calc(c * 0.15) h);
     --color-brand-100: oklch(from var(--color-brand-500) calc(l + (1 - l) * 0.82) calc(c * 0.30) h);
     --color-brand-200: oklch(from var(--color-brand-500) calc(l + (1 - l) * 0.64) calc(c * 0.50) h);
     --color-brand-300: oklch(from var(--color-brand-500) calc(l + (1 - l) * 0.44) calc(c * 0.70) h);
     --color-brand-400: oklch(from var(--color-brand-500) calc(l + (1 - l) * 0.22) calc(c * 0.90) h);
-
     --color-brand-600: oklch(from var(--color-brand-500) calc(l * 0.85) calc(c * 0.95) h);
     --color-brand-700: oklch(from var(--color-brand-500) calc(l * 0.68) calc(c * 0.90) h);
     --color-brand-800: oklch(from var(--color-brand-500) calc(l * 0.52) calc(c * 0.85) h);
     --color-brand-900: oklch(from var(--color-brand-500) calc(l * 0.36) calc(c * 0.80) h);
     --color-brand-950: oklch(from var(--color-brand-500) calc(l * 0.20) calc(c * 0.75) h);
 
-
+    /* Neutral, accent, and semantic colors */
     --color-black: oklch(from #000000 l c h);
     --color-white: oklch(from #FFFFFF l c h);
-
     --color-accent-dark: oklch(from #214491 l c h);
     --color-accent: oklch(from #4F9ACF l c h);
     --color-accent-light: oklch(from #A0D4ED l c h);
     --color-accent-gray: oklch(from #949598 l c h);
-
-
-
     --color-background: light-dark(var(--color-white), var(--color-black));
     --color-text: light-dark(var(--color-black), var(--color-white));
 
-    /* Fonts */
-    /* Official Site lists: Ariel, Times New Roman, Acumin, and Minion. Alternating between Sans and Serif fonts */
-    /* I decided to use Tailwind's default sans-serif fonts, but I might end up trying to use different fonts for headers and body text */
+    /* Shared content widths */
+    --container-content: 75rem;
+    --container-intro: 45rem;
+
+    /* Fluid headings and reading rhythm */
+    --text-section-heading: clamp(2.25rem, 4vw, 3rem);
+    --text-section-heading--line-height: 1.15;
+    --text-content-heading: 1.25rem;
+    --text-content-heading--line-height: 1.3;
+    --leading-copy: 1.7;
+
+    /* Theme picker dimensions and focus boundaries */
+    --spacing-theme-options: calc(var(--spacing) * 46);
+    --shadow-focus-dark: 0 0 0 2px var(--color-black);
+    --shadow-focus-light: 0 0 0 2px var(--color-white);
+}
+
+@layer base {
+    :root {
+        @apply scheme-light-dark;
+    }
+    :root:has(input[name="theme-preference"][value="light"]:checked) {
+        @apply scheme-light;
+    }
+    :root:has(input[name="theme-preference"][value="dark"]:checked) {
+        @apply scheme-dark;
+    }
 }

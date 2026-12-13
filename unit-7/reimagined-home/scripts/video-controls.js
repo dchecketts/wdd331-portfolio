@@ -10,9 +10,17 @@
     const originals = Array.from(track.children);
     const before = document.createDocumentFragment();
     const after = document.createDocumentFragment();
+    const cloneForLoop = (card) => {
+        const clone = card.cloneNode(true);
+        // Loop copies are visual only; keyboard and assistive technology users
+        // navigate each story once through the original slides.
+        clone.inert = true;
+        clone.setAttribute("aria-hidden", "true");
+        return clone;
+    };
     originals.forEach((card) => {
-        before.appendChild(card.cloneNode(true));
-        after.appendChild(card.cloneNode(true));
+        before.appendChild(cloneForLoop(card));
+        after.appendChild(cloneForLoop(card));
     });
     track.prepend(before);
     track.append(after);
@@ -109,8 +117,11 @@
         resumeVideo(video, true);
     };
     const advanceVideo = (card) => {
-        if (card !== activeCard) return;
-        const next = cards[(cards.indexOf(card) + 1) % cards.length];
+        // Do not scroll a focused control out of view while using the keyboard.
+        if (card !== activeCard || track.contains(document.activeElement)) return;
+        const next = expandedCard
+            ? originals[(originals.indexOf(card) + 1) % originals.length]
+            : cards[(cards.indexOf(card) + 1) % cards.length];
         if (expandedCard) {
             restoreExpandedCard();
             expandCard(next);
@@ -238,7 +249,8 @@
     const cycleWidth = () => originals[0].offsetLeft;
     const stepWidth = () => cards[1].offsetLeft - cards[0].offsetLeft;
     const normalizeLoop = () => {
-        if (expandedCard) return;
+        // Leave focused original controls in place until the user tabs away.
+        if (expandedCard || originals.some((card) => card.contains(document.activeElement))) return;
         const cycle = cycleWidth();
         if (!cycle) return;
         const left = track.scrollLeft;
@@ -261,10 +273,6 @@
             if (activeCard === card) activeCard = target;
             if (!wasPlaying) destination.pause();
             resumeVideo(destination, wasPlaying);
-            if (card.contains(document.activeElement)) {
-                const buttons = Array.from(card.querySelectorAll("button"));
-                target.querySelectorAll("button")[buttons.indexOf(document.activeElement)]?.focus({ preventScroll: true });
-            }
         });
         track.scrollLeft = normalized;
     };
@@ -275,6 +283,10 @@
         scrollTimer = setTimeout(normalizeLoop, 180);
     }, { passive: true });
     track.addEventListener("scrollend", normalizeLoop);
+    track.addEventListener("focusout", () => {
+        // Wait for the next control to receive focus before deciding to loop.
+        setTimeout(normalizeLoop, 0);
+    });
     const navigate = (direction) => {
         normalizeLoop();
         const step = stepWidth();

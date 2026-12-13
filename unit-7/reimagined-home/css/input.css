@@ -1,47 +1,9 @@
 @import "tailwindcss";
-/* Honor the saved choice as well as the operating system's color scheme. */
-@custom-variant dark {
-    @media (prefers-color-scheme: dark) {
-        &:where(:root:not(:has(input[name="theme-preference"][value="light"]:checked)) *) {
-            @slot;
-        }
-    }
-    &:where(:root:has(input[name="theme-preference"][value="dark"]:checked) *) {
-        @slot;
-    }
-}
-/* From unit-7/reimagined-home -> npx @tailwindcss/cli -i ./css/input.css -o ./css/styles.css --watch */
 
-@layer base {
-    :root {
-        @apply scheme-light-dark;
-    }
-
-    :root:has(input[name="theme-preference"][value="light"]:checked) {
-        color-scheme: light;
-    }
-
-    :root:has(input[name="theme-preference"][value="dark"]:checked) {
-        color-scheme: dark;
-    }
-}
-
-
-/* CUT */
-
-/* A custom methodology focusing on using Tailwind v4, drawing on some organizational ideas from CUBE CSS */
-
-/* T: Themes, using Tailwind v4 to define tokens and themes. */
+/* CUT: theme tokens, component classes, and reusable utilities. */
 @import "./cut/themes.css";
-/* C: Classes, vanilla CSS. Can use Tailwind as a DSL */
 @import "./cut/classes.css" layer(components);
-/* U: Utilities, imports "utilities/main.css". See comments in that file for more information */
-@import "./cut/utilities/main.css";
+@import "./cut/utility.css";
 
-/* Temporary Rules to focus on styling one section at a time */
-
-
-#video-carousel {
-    @apply min-h-2;
-    /* background-color: light-dark(black, white); */
-}
+/* From unit-7/reimagined-home:
+   npx @tailwindcss/cli -i ./css/input.css -o ./css/styles.css --watch */
