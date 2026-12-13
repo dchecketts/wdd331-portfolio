@@ -416,7 +416,7 @@ html.mobile-menu-open {
 }
 
 .video-carousel-shell {
-    @apply grid grid-cols-[autominmax(0,1fr)auto] items-center gap-2 md:gap-4;
+    @apply grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 md:gap-4;
 }
 
 #carousel-content {

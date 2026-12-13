@@ -1267,7 +1267,7 @@
   }
   .video-carousel-shell {
     display: grid;
-    grid-template-columns: autominmax(0,1fr)auto;
+    grid-template-columns: auto minmax(0,1fr) auto;
     align-items: center;
     gap: calc(var(--spacing) * 2);
     @media (width >= 48rem) {
