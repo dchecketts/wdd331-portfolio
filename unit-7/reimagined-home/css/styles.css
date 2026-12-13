@@ -1273,6 +1273,21 @@
     @media (width >= 48rem) {
       gap: calc(var(--spacing) * 4);
     }
+    @media (width < 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      #carousel-content {
+        grid-area: 1 / 1 / 2 / -1;
+      }
+      .carousel-arrow {
+        grid-row: 2;
+      }
+      #carousel-previous {
+        justify-self: end;
+      }
+      #carousel-next {
+        justify-self: start;
+      }
+    }
   }
   #carousel-content {
     position: relative;
