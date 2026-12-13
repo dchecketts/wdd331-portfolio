@@ -65,15 +65,15 @@
         <!-- more symbols -->
     </svg>
 
-    <header class="sticky top-0 z-50 bg-white dark:bg-black">
-            <nav id="head-bar" class="bg-brand-500 text-white flex justify-center md:justify-start md:flex-row-reverse px-5 py-2">
-                <ul class="flex gap-3">
-                    <li><a href="#">Give</a></li>
-                    <li><a href="#">A-Z Index</a></li>
-                    <li><a href="#">Directories</a></li>
-                    <li><a href="#">
+    <header class="site-header">
+            <nav id="head-bar">
+                <ul class="utility-links">
+                    <li><a href="https://www.byui.edu/giving/">Give</a></li>
+                    <li><a href="https://www.byui.edu/a-z-index/">A-Z Index</a></li>
+                    <li><a href="https://www.byui.edu/directories/">Directories</a></li>
+                    <li><a href="https://my.byui.edu/">
                         <span>myBYUI</span>
-                        <svg class="aspect-square w-6" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <svg class="navigation-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <use href="#profile-icon"/>
                         </svg>
 
@@ -81,64 +81,64 @@
                 </ul>
             </nav>
 
-            <div id="main-nav" class="flex justify-between px-3 md:relative">
+            <div id="main-nav">
 
-                <a href="#" id="logo" class="block w-20 h-20 shrink-0 overflow-hidden">
+                <a href="https://www.byui.edu/" id="logo">
                     <img
                             src="https://brightspotcdn.byui.edu/dims4/default/8ff3fc9/2147483647/strip/true/crop/2500x2500+0+0/resize/800x800!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F22%2F2e%2Fb2fa9dd94c92982b94f44c24c03d%2Fbyui-square-logos-blue-on-white.png"
                             alt="BYU-I Logo"
-                            class="w-full h-full object-cover scale-160 block dark:hidden"
+                            class="logo-light"
                     >
                     <img
                             src="https://brightspotcdn.byui.edu/dims4/default/7768b62/2147483647/strip/true/crop/2500x2500+0+0/resize/800x800!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fc6%2Fc5%2F0f6630214a738bbbe3fbdd6425b8%2Fbyui-square-logos-white-on-black.png"
                             alt="BYU-I Logo"
-                            class="w-full h-full object-cover scale-160 hidden dark:block"
+                            class="logo-dark"
                     >
                 </a>
 
 
-                <nav id="wide-menu" class="hidden md:flex flex-1 flex-wrap items-stretch justify-between gap-x-4 px-3" aria-label="Main navigation">
-                    <ul class="desktop-sections flex items-stretch gap-1 lg:gap-2">
+                <nav id="wide-menu" aria-label="Main navigation">
+                    <ul class="desktop-sections">
                             <li>
-                                <div class="flex h-full items-center text-sm lg:text-base">
-                                    <a href="#" class="font-bold whitespace-nowrap">About</a>
-                                    <button type="button" class="dropdown-summary flex flex-1 self-stretch items-center justify-end cursor-pointer p-3" aria-label="Toggle About submenu" aria-expanded="false" aria-controls="desktop-about-content">
-                                        <svg class="aspect-square h-6" aria-hidden="true">
+                                <div class="desktop-section-heading">
+                                    <a href="https://www.byui.edu/about" class="navigation-label">About</a>
+                                    <button type="button" class="dropdown-summary" aria-label="Toggle About submenu" aria-expanded="false" aria-controls="desktop-about-content">
+                                        <svg class="dropdown-icon" aria-hidden="true">
                                         <use href="#arrow-down-icon"/>
                                     </svg>
                                     </button>
                                 </div>
                                 <div id="desktop-about-content" class="dropdown-content desktop-dropdown" inert aria-hidden="true">
                                     <div class="dropdown-inner">
-                                    <ul class="flex flex-col gap-2 mb-3">
+                                    <ul class="dropdown-links">
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Our Mission</span>
-                                                <span class="text-lg text-accent-gray/90">Learn about BYU-Idaho's mission of faith and leadership.</span>
+                                            <a href="https://www.byui.edu/about/mission" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Our Mission</span>
+                                                <span class="dropdown-link-description">Learn about BYU-Idaho's mission of faith and leadership.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Facts & Figures</span>
-                                                <span class="text-lg text-accent-gray/90">Explore student demographics and enrollment statistics.</span>
+                                            <a href="https://www.byui.edu/about/enrollment-and-demographics" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Facts & Figures</span>
+                                                <span class="dropdown-link-description">Explore student demographics and enrollment statistics.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Weekly Devotionals</span>
-                                                <span class="text-lg text-accent-gray/90">Watch or listen to weekly BYU-Idaho devotional messages.</span>
+                                            <a href="https://www.byui.edu/speeches/devotionals" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Weekly Devotionals</span>
+                                                <span class="dropdown-link-description">Watch or listen to weekly BYU-Idaho devotional messages.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <div class="flex flex-col">
-                                                <a href="#" class="text-xl">The Rexburg Area</a>
-                                                <span class="text-lg text-accent-gray/90">Discover Rexburg's natural beauty and rich cultural history near BYU-Idaho.</span>
-                                            </div>
+                                            <a href="https://www.byui.edu/about#rexburg" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">The Rexburg Area</span>
+                                                <span class="dropdown-link-description">Discover Rexburg's natural beauty and rich cultural history near BYU-Idaho.</span>
+                                            </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">President's Office</span>
-                                                <span class="text-lg text-accent-gray/90">Meet BYU-Idaho's leadership and explore our strategic priorities.</span>
+                                            <a href="https://www.byui.edu/president/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">President's Office</span>
+                                                <span class="dropdown-link-description">Meet BYU-Idaho's leadership and explore our strategic priorities.</span>
                                             </a>
                                         </li>
                                     </ul>
@@ -146,106 +146,106 @@
                                 </div>
                             </li>
                             <li>
-                                <div class="flex h-full items-center text-sm lg:text-base">
-                                    <a href="#" class="font-bold whitespace-nowrap">Academics</a>
-                                    <button type="button" class="dropdown-summary flex flex-1 self-stretch items-center justify-end cursor-pointer p-3" aria-label="Toggle Academics submenu" aria-expanded="false" aria-controls="desktop-academics-content">
-                                        <svg class="aspect-square h-6" aria-hidden="true">
+                                <div class="desktop-section-heading">
+                                    <a href="https://www.byui.edu/academics" class="navigation-label">Academics</a>
+                                    <button type="button" class="dropdown-summary" aria-label="Toggle Academics submenu" aria-expanded="false" aria-controls="desktop-academics-content">
+                                        <svg class="dropdown-icon" aria-hidden="true">
                                         <use href="#arrow-down-icon"/>
                                     </svg>
                                     </button>
                                 </div>
                                 <div id="desktop-academics-content" class="dropdown-content desktop-dropdown" inert aria-hidden="true">
                                     <div class="dropdown-inner">
-                                    <ul class="flex flex-col gap-2 mb-3">
+                                    <ul class="dropdown-links">
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Explore Majors</span>
-                                                <span class="text-lg text-accent-gray/90">With over 100 degrees available at BYU-Idaho, there's something for everyone.</span>
+                                            <a href="https://www.byui.edu/majors/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Explore Majors</span>
+                                                <span class="dropdown-link-description">With over 100 degrees available at BYU-Idaho, there's something for everyone.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Colleges and Departments.</span>
-                                                <span class="text-lg text-accent-gray/90">Learn about BYU-Idaho's colleges and academic departments.</span>
+                                            <a href="https://www.byui.edu/directories/colleges-and-departments" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Colleges and Departments</span>
+                                                <span class="dropdown-link-description">Learn about BYU-Idaho's colleges and academic departments.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Academic Catalog</span>
-                                                <span class="text-lg text-accent-gray/90">Browse courses and programs in BYU-Idaho's academic catalog.</span>
+                                            <a href="https://www.byui.edu/catalog/#/home" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Academic Catalog</span>
+                                                <span class="dropdown-link-description">Browse courses and programs in BYU-Idaho's academic catalog.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <div class="flex flex-col">
-                                                <a href="#" class="text-xl">Academic Societies</a>
-                                                <span class="text-lg text-accent-gray/90">Academic societies offer learning and networking opportunities.</span>
-                                            </div>
+                                            <a href="https://www.byui.edu/academic-societies/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Academic Societies</span>
+                                                <span class="dropdown-link-description">Academic societies offer learning and networking opportunities.</span>
+                                            </a>
                                         </li>
                                     </ul>
                                     </div>
                                 </div>
                             </li>
                             <li>
-                                <div class="flex h-full items-center text-sm lg:text-base">
-                                    <a href="#" class="font-bold whitespace-nowrap">Admissions</a>
-                                    <button type="button" class="dropdown-summary flex flex-1 self-stretch items-center justify-end cursor-pointer p-3" aria-label="Toggle Admissions submenu" aria-expanded="false" aria-controls="desktop-admissions-content">
-                                        <svg class="aspect-square h-6" aria-hidden="true">
+                                <div class="desktop-section-heading">
+                                    <a href="https://www.byui.edu/admissions/" class="navigation-label">Admissions</a>
+                                    <button type="button" class="dropdown-summary" aria-label="Toggle Admissions submenu" aria-expanded="false" aria-controls="desktop-admissions-content">
+                                        <svg class="dropdown-icon" aria-hidden="true">
                                         <use href="#arrow-down-icon"/>
                                     </svg>
                                     </button>
                                 </div>
                                 <div id="desktop-admissions-content" class="dropdown-content desktop-dropdown" inert aria-hidden="true">
                                     <div class="dropdown-inner">
-                                        <ul class="flex flex-col gap-2 mb-3">
+                                        <ul class="dropdown-links">
                                             <li>
-                                                <a href="#" class="flex flex-col">
-                                                    <span class="text-xl">Apply Now</span>
-                                                    <span class="text-lg text-accent-gray/90">Find the requirements to start your BYU-Idaho application.</span>
+                                                <a href="https://www.byui.edu/admissions/apply" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">Apply Now</span>
+                                                    <span class="dropdown-link-description">Find the requirements to start your BYU-Idaho application.</span>
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#" class="flex flex-col">
-                                                    <span class="text-xl">Continue Your Application</span>
-                                                    <span class="text-lg text-accent-gray/90">Need to pick up where you left off? Finish your BYU-Idaho application now and take the next step toward your future.</span>
+                                                <a href="https://application.byui.edu/" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">Continue Your Application</span>
+                                                    <span class="dropdown-link-description">Need to pick up where you left off? Finish your BYU-Idaho application now and take the next step toward your future.</span>
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#" class="flex flex-col">
-                                                    <span class="text-xl">Application Help</span>
-                                                    <span class="text-lg text-accent-gray/90">Get support navigating BYU-Idaho's application process.</span>
+                                                <a href="https://www.byui.edu/admissions/application-help" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">Application Help</span>
+                                                    <span class="dropdown-link-description">Get support navigating BYU-Idaho's application process.</span>
                                                 </a>
                                             </li>
                                             <li>
-                                                <div class="flex flex-col">
-                                                    <a href="#" class="text-xl">Admissions Events</a>
-                                                    <span class="text-lg text-accent-gray/90">Sign up for tours, virtual events, and more at BYU-Idaho.</span>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <a href="#" class="flex flex-col">
-                                                    <span class="text-xl">Contact Admissions</span>
-                                                    <span class="text-lg text-accent-gray/90">Contact the Admissions Office to get your questions answered.</span>
+                                                <a href="https://admissions-events.byui.edu/" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">Admissions Events</span>
+                                                    <span class="dropdown-link-description">Sign up for tours, virtual events, and more at BYU-Idaho.</span>
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#" class="flex flex-col">
-                                                    <span class="text-xl">What Type of Student Are You?</span>
-                                                    <span class="text-lg text-accent-gray/90">BYU-Idaho offers several enrollment options tailored for international, transfer, and other types of students.</span>
+                                                <a href="https://www.byui.edu/admissions/connect-with-us" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">Contact Admissions</span>
+                                                    <span class="dropdown-link-description">Contact the Admissions Office to get your questions answered.</span>
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#" class="flex flex-col">
-                                                    <span class="text-xl">Meet Your Rep</span>
-                                                    <span class="text-lg text-accent-gray/90">Find your Admissions Representative based on your location.</span>
+                                                <a href="https://www.byui.edu/admissions/apply#type-of-student" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">What Type of Student Are You?</span>
+                                                    <span class="dropdown-link-description">BYU-Idaho offers several enrollment options tailored for international, transfer, and other types of students.</span>
                                                 </a>
                                             </li>
-                                            <li class="bg-accent-gray/30 w-160 max-w-full mt-2 py-3 px-4 rounded-lg">
-                                                <a href="#" class="grid grid-cols-[12.5rem_minmax(0,1fr)] items-start gap-6">
-                                                    <img src="https://brightspotcdn.byui.edu/dims4/default/e44f725/2147483647/strip/true/crop/500x500+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F42%2Fbf%2F7f5f8601482fa7b1ac1e8a93a482%2Fapply-promo-nav-image.png" alt="Two students smiling as they exit a building" class="size-50 object-cover rounded-lg overflow-hidden">
-                                                    <div class="min-w-0 flex flex-col gap-3">
-                                                        <span class="font-bold whitespace-nowrap">Apply Now</span>
-                                                        <p class="text-sm"><span class="font-bold whitespace-nowrap">Easy and free!</span> Fill out our application in as little as 10 minutes and then meet with your Church leaders. No application fee. No essays. No worries.</p>
-                                                        <span class="text-lg arrow-link"><span>Apply</span><span>&RightArrow;</span></span>
+                                            <li>
+                                                <a href="https://www.byui.edu/admissions/meet-your-rep" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">Meet Your Rep</span>
+                                                    <span class="dropdown-link-description">Find your Admissions Representative based on your location.</span>
+                                                </a>
+                                            </li>
+                                            <li class="desktop-promo-card">
+                                                <a href="https://application.byui.edu/" class="desktop-promo-link">
+                                                    <img src="https://brightspotcdn.byui.edu/dims4/default/e44f725/2147483647/strip/true/crop/500x500+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F42%2Fbf%2F7f5f8601482fa7b1ac1e8a93a482%2Fapply-promo-nav-image.png" alt="Two students smiling as they exit a building" class="desktop-promo-image">
+                                                    <div class="desktop-promo-copy">
+                                                        <span class="navigation-label">Apply Now</span>
+                                                        <p class="small-copy"><span class="navigation-label">Easy and free!</span> Fill out our application in as little as 10 minutes and then meet with your Church leaders. No application fee. No essays. No worries.</p>
+                                                        <span class="arrow-link feature-link"><span>Apply</span><span>&RightArrow;</span></span>
                                                     </div>
                                                 </a>
                                             </li>
@@ -254,72 +254,72 @@
                                 </div>
                             </li>
                             <li>
-                                <div class="flex h-full items-center text-sm lg:text-base">
-                                    <a href="#" class="font-bold whitespace-nowrap">Student Life</a>
-                                    <button type="button" class="dropdown-summary flex flex-1 self-stretch items-center justify-end cursor-pointer p-3" aria-label="Toggle Student Life submenu" aria-expanded="false" aria-controls="desktop-student-life-content">
-                                        <svg class="aspect-square h-6" aria-hidden="true">
+                                <div class="desktop-section-heading">
+                                    <a href="https://www.byui.edu/student-life" class="navigation-label">Student Life</a>
+                                    <button type="button" class="dropdown-summary" aria-label="Toggle Student Life submenu" aria-expanded="false" aria-controls="desktop-student-life-content">
+                                        <svg class="dropdown-icon" aria-hidden="true">
                                         <use href="#arrow-down-icon"/>
                                     </svg>
                                     </button>
                                 </div>
                                 <div id="desktop-student-life-content" class="dropdown-content desktop-dropdown" inert aria-hidden="true">
                                     <div class="dropdown-inner">
-                                    <ul class="flex flex-col gap-2 mb-3">
-                                        <li><span class="font-bold text-brand-500 text-xs">INVOLVEMENT</span></li>
+                                    <ul class="dropdown-links">
+                                        <li><span class="dropdown-category">INVOLVEMENT</span></li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Activities</span>
-                                                <span class="text-lg text-accent-gray/90">Participate in exciting student activities across campus.</span>
+                                            <a href="https://www.byui.edu/student-guide/student-activities" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Activities</span>
+                                                <span class="dropdown-link-description">Participate in exciting student activities across campus.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Events</span>
-                                                <span class="text-lg text-accent-gray/90">Attend BYU-Idaho events, from socials to academic functions.</span>
+                                            <a href="https://www.byui.edu/calendar" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Events</span>
+                                                <span class="dropdown-link-description">Attend BYU-Idaho events, from socials to academic functions.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Leadership & Volunteering</span>
-                                                <span class="text-lg text-accent-gray/90">Join leadership and volunteer programs to make a difference.</span>
+                                            <a href="https://www.byui.edu/student-guide/volunteer-leadership-opportunities" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Leadership & Volunteering</span>
+                                                <span class="dropdown-link-description">Join leadership and volunteer programs to make a difference.</span>
                                             </a>
                                         </li>
-                                        <li><span class="font-bold text-brand-500 text-xs">LIVING</span></li>
+                                        <li><span class="dropdown-category">LIVING</span></li>
                                         <li>
-                                            <div class="flex flex-col">
-                                                <a href="#" class="text-xl">Housing</a>
-                                                <span class="text-lg text-accent-gray/90">Explore on- and off-campus housing options for students.</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Food</span>
-                                                <span class="text-lg text-accent-gray/90">Discover a variety of dining venues and meal options on campus.</span>
+                                            <a href="https://www.byui.edu/housing/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Housing</span>
+                                                <span class="dropdown-link-description">Explore on- and off-campus housing options for students.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Honor Code</span>
-                                                <span class="text-lg text-accent-gray/90">Review BYU-Idaho's Honor Code, including dress and grooming standards.</span>
-                                            </a>
-                                        </li>
-                                        <li><span class="font-bold text-brand-500 text-xs">Support</span></li>
-                                        <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Health and Wellness</span>
-                                                <span class="text-lg text-accent-gray/90">Access BYU-Idaho's health, counseling, and wellness services.</span>
+                                            <a href="https://www.byui.edu/food-services/food-venues/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Food</span>
+                                                <span class="dropdown-link-description">Discover a variety of dining venues and meal options on campus.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Help Center</span>
-                                                <span class="text-lg text-accent-gray/90">Find support with questions about departments across campus, office hours, and student services.</span>
+                                            <a href="https://www.byui.edu/student-honor-office/ces-honor-code" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Honor Code</span>
+                                                <span class="dropdown-link-description">Review BYU-Idaho's Honor Code, including dress and grooming standards.</span>
+                                            </a>
+                                        </li>
+                                        <li><span class="dropdown-category">SUPPORT</span></li>
+                                        <li>
+                                            <a href="https://www.byui.edu/health-and-wellness-services/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Health and Wellness</span>
+                                                <span class="dropdown-link-description">Access BYU-Idaho's health, counseling, and wellness services.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Career Center</span>
-                                                <span class="text-lg text-accent-gray/90">The Career Center will help you Get Ready, Get Confident, and Get the Job you deserve!</span>
+                                            <a href="https://www.byui.edu/contact-us/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Help Center</span>
+                                                <span class="dropdown-link-description">Find support with questions about departments across campus, office hours, and student services.</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://www.byui.edu/career/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Career Center</span>
+                                                <span class="dropdown-link-description">The Career Center will help you Get Ready, Get Confident, and Get the Job you deserve!</span>
                                             </a>
                                         </li>
                                     </ul>
@@ -327,48 +327,48 @@
                                 </div>
                             </li>
                             <li>
-                                <div class="flex h-full items-center text-sm lg:text-base">
-                                    <a href="#" class="font-bold whitespace-nowrap">Cost & Aid</a>
-                                    <button type="button" class="dropdown-summary flex flex-1 self-stretch items-center justify-end cursor-pointer p-3" aria-label="Toggle Cost & Aid submenu" aria-expanded="false" aria-controls="desktop-cost-aid-content">
-                                        <svg class="aspect-square h-6" aria-hidden="true">
+                                <div class="desktop-section-heading">
+                                    <a href="https://www.byui.edu/cost-and-aid" class="navigation-label">Cost & Aid</a>
+                                    <button type="button" class="dropdown-summary" aria-label="Toggle Cost & Aid submenu" aria-expanded="false" aria-controls="desktop-cost-aid-content">
+                                        <svg class="dropdown-icon" aria-hidden="true">
                                         <use href="#arrow-down-icon"/>
                                     </svg>
                                     </button>
                                 </div>
                                 <div id="desktop-cost-aid-content" class="dropdown-content desktop-dropdown" inert aria-hidden="true">
                                     <div class="dropdown-inner">
-                                    <ul class="flex flex-col gap-2 mb-3">
+                                    <ul class="dropdown-links">
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Tuition and Costs of Attendance</span>
-                                                <span class="text-lg text-accent-gray/90">Review BYU-Idaho's affordable tuition and attendance costs.</span>
+                                            <a href="https://www.byui.edu/financial-aid/tuition-and-cost-of-attendance" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Tuition and Costs of Attendance</span>
+                                                <span class="dropdown-link-description">Review BYU-Idaho's affordable tuition and attendance costs.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Scholarships</span>
-                                                <span class="text-lg text-accent-gray/90">Explore scholarships for incoming and current BYU-Idaho students.</span>
+                                            <a href="https://www.byui.edu/financial-aid/university-scholarship-overview" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Scholarships</span>
+                                                <span class="dropdown-link-description">Explore scholarships for incoming and current BYU-Idaho students.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Return on Investment</span>
-                                                <span class="text-lg text-accent-gray/90">See how BYU-Idaho provides top economic value for students.</span>
+                                            <a href="https://www.byui.edu/admissions/byui-best-in-value" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Return on Investment</span>
+                                                <span class="dropdown-link-description">See how BYU-Idaho provides top economic value for students.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <div class="flex flex-col">
-                                                <a href="#" class="text-xl">Financial Aid Office</a>
-                                                <span class="text-lg text-accent-gray/90">Learn about financial aid options, including loans and grants.</span>
-                                            </div>
+                                            <a href="https://www.byui.edu/financial-aid/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Financial Aid Office</span>
+                                                <span class="dropdown-link-description">Learn about financial aid options, including loans and grants.</span>
+                                            </a>
                                         </li>
-                                        <li class="bg-accent-gray/30 w-160 max-w-full mt-2 py-3 px-4 rounded-lg">
-                                            <a href="#" class="grid grid-cols-[12.5rem_minmax(0,1fr)] items-start gap-6">
-                                                <img src="https://brightspotcdn.byui.edu/dims4/default/f36eaa3/2147483647/strip/true/crop/250x250+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F35%2F2c%2F9d13614a487ca2a0e488c1dfadbc%2Fbyui-giving-page-assets-0004-returned-missionary-scholarship.jpg" alt="A student stands smiling while wearing a suit" class="size-50 object-cover rounded-lg overflow-hidden">
-                                                <div class="min-w-0 flex flex-col gap-3">
-                                                    <span class="font-bold whitespace-nowrap">Scholarships for New Students</span>
-                                                    <p class="text-sm">All-new scholarships are available for new freshman and returned missionaries. See what you might quality for.</p>
-                                                    <span class="text-lg arrow-link"><span>New Scholarships</span><span>&RightArrow;</span></span>
+                                        <li class="desktop-promo-card">
+                                            <a href="https://www.byui.edu/cost-and-aid#scholarships" class="desktop-promo-link">
+                                                <img src="https://brightspotcdn.byui.edu/dims4/default/f36eaa3/2147483647/strip/true/crop/250x250+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F35%2F2c%2F9d13614a487ca2a0e488c1dfadbc%2Fbyui-giving-page-assets-0004-returned-missionary-scholarship.jpg" alt="A student stands smiling while wearing a suit" class="desktop-promo-image">
+                                                <div class="desktop-promo-copy">
+                                                    <span class="navigation-label">Scholarships for New Students</span>
+                                                    <p class="small-copy">All-new scholarships are available for new freshman and returned missionaries. See what you might quality for.</p>
+                                                    <span class="arrow-link feature-link"><span>New Scholarships</span><span>&RightArrow;</span></span>
                                                 </div>
                                             </a>
                                         </li>
@@ -377,23 +377,23 @@
                                 </div>
                             </li>
                         </ul>
-                    <ul class="desktop-actions ml-auto flex items-center justify-end gap-2 pb-2 lg:pb-0">
-                        <li><a href="#" class="block rounded-full bg-brand-500 px-4 py-2 text-sm text-white whitespace-nowrap">Apply</a></li>
-                        <li><a href="#" class="block rounded-full border border-brand-500 px-4 py-2 text-sm text-brand-500 whitespace-nowrap">More Info</a></li>
-                        <li class="desktop-search flex h-10 items-stretch">
-                            <div id="desktop-search-panel" inert aria-hidden="true">
-                                <label for="desktop-search-input" class="sr-only">Search the site</label>
-                                <input id="desktop-search-input" type="search" name="q" placeholder="Search…" class="h-full w-full min-w-0 rounded-l-full border-2 border-accent-gray/20 bg-white px-3 text-sm dark:bg-black">
-                            </div>
-                            <button id="desktop-search-button" type="button" class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[20px] bg-accent-gray/20 transition-[border-top-left-radius,border-bottom-left-radius] duration-[140ms] ease-[cubic-bezier(0.4,0,0.2,1)] delay-[120ms] aria-expanded:rounded-l-none aria-expanded:delay-0 motion-reduce:transition-none" aria-label="Open search" aria-expanded="false" aria-controls="desktop-search-panel">
-                                <svg class="aspect-square w-6" aria-hidden="true"><use href="#search-icon"/></svg>
+                    <ul class="desktop-actions">
+                        <li><a href="https://www.byui.edu/admissions/apply" class="desktop-apply-link">Apply</a></li>
+                        <li><a href="https://info.byui.edu/" class="desktop-info-link">More Info</a></li>
+                        <li class="desktop-search">
+                            <form id="desktop-search-panel" action="https://www.byui.edu/search" method="get" role="search" aria-label="Desktop site search" inert aria-hidden="true">
+                                <label for="desktop-search-input" class="visually-hidden">Search the site</label>
+                                <input id="desktop-search-input" type="search" name="q" placeholder="Search…" required>
+                            </form>
+                            <button id="desktop-search-button" type="button" aria-label="Open search" aria-expanded="false" aria-controls="desktop-search-panel">
+                                <svg class="navigation-icon" aria-hidden="true"><use href="#search-icon"/></svg>
                             </button>
                         </li>
                     </ul>
                 </nav>
 
-                <button id="mobile-menu-button" class="md:hidden" type="button" aria-label="Open menu" aria-controls="menu-drawer" aria-expanded="false">
-                    <svg class="aspect-square w-10" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <button id="mobile-menu-button" type="button" aria-label="Open menu" aria-controls="menu-drawer" aria-expanded="false">
+                    <svg class="mobile-menu-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                         <!-- Match the sprite's menu bars and rotate them into its close shape. -->
                         <rect class="menu-icon-top" x="3" y="6" width="18" height="2" fill="currentColor"/>
                         <rect class="menu-icon-middle" x="3" y="11" width="18" height="2" fill="currentColor"/>
@@ -401,64 +401,65 @@
                     </svg>
                 </button>
 
-                    <nav id="menu-drawer" class="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto md:hidden flex flex-col items-center translate-x-full transition-transform duration-200 ease-out bg-white dark:bg-black py-3" inert>
+                    <nav id="menu-drawer" inert>
 
-                        <div class="flex flex-col gap-3">
-                            <div class="flex h-10">
-                                <input type="text" name="searchbar" id="searchbar" placeholder="Search..." class="min-w-0 rounded-l-full px-3 border-2 border-accent-gray/20 h-full">
-                                <button type="submit" class="flex items-center justify-center bg-accent-gray/20 rounded-r-full px-3">
-                                    <svg class="aspect-square w-6" aria-hidden="true">
+                        <div class="mobile-menu-tools">
+                            <form class="mobile-search" action="https://www.byui.edu/search" method="get" role="search" aria-label="Mobile site search">
+                                <label for="searchbar" class="visually-hidden">Search the site</label>
+                                <input type="search" name="q" id="searchbar" placeholder="Search..." required>
+                                <button type="submit" class="mobile-search-button" aria-label="Search">
+                                    <svg class="navigation-icon" aria-hidden="true">
                                         <use href="#search-icon"/>
                                     </svg>
                                 </button>
-                            </div>
-                            <div class="flex w-full gap-3">
-                                <a href="#" class="bg-brand-500 rounded-full text-center text-white w-1/3 py-1">Apply</a>
-                                <a href="#" class="bg-white dark:bg-black border border-brand-500 text-center text-brand-500 grow rounded-full py-1">Request More Info</a>
+                            </form>
+                            <div class="mobile-menu-actions">
+                                <a href="https://www.byui.edu/admissions/apply" class="mobile-apply-link">Apply</a>
+                                <a href="https://info.byui.edu/" class="mobile-info-link">Request More Info</a>
                             </div>
                         </div>
 
-                        <ul class="flex flex-col w-full px-10 divide-y divide-accent-gray/30">
+                        <ul class="mobile-sections">
                             <li>
-                                <div class="flex w-full items-center justify-between text-2xl my-5">
-                                    <a href="#" class="font-bold">About</a>
-                                    <button type="button" class="dropdown-summary flex flex-1 self-stretch items-center justify-end cursor-pointer p-3" aria-label="Toggle About submenu" aria-expanded="false" aria-controls="mobile-about-content">
-                                        <svg class="aspect-square h-6" aria-hidden="true">
+                                <div class="mobile-section-heading">
+                                    <a href="https://www.byui.edu/about" class="strong-copy">About</a>
+                                    <button type="button" class="dropdown-summary" aria-label="Toggle About submenu" aria-expanded="false" aria-controls="mobile-about-content">
+                                        <svg class="dropdown-icon" aria-hidden="true">
                                         <use href="#arrow-down-icon"/>
                                     </svg>
                                     </button>
                                 </div>
                                 <div id="mobile-about-content" class="dropdown-content" inert aria-hidden="true">
                                     <div class="dropdown-inner">
-                                    <ul class="flex flex-col gap-2 mb-3">
+                                    <ul class="dropdown-links">
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Our Mission</span>
-                                                <span class="text-lg text-accent-gray/90">Learn about BYU-Idaho's mission of faith and leadership.</span>
+                                            <a href="https://www.byui.edu/about/mission" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Our Mission</span>
+                                                <span class="dropdown-link-description">Learn about BYU-Idaho's mission of faith and leadership.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Facts & Figures</span>
-                                                <span class="text-lg text-accent-gray/90">Explore student demographics and enrollment statistics.</span>
+                                            <a href="https://www.byui.edu/about/enrollment-and-demographics" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Facts & Figures</span>
+                                                <span class="dropdown-link-description">Explore student demographics and enrollment statistics.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Weekly Devotionals</span>
-                                                <span class="text-lg text-accent-gray/90">Watch or listen to weekly BYU-Idaho devotional messages.</span>
+                                            <a href="https://www.byui.edu/speeches/devotionals" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Weekly Devotionals</span>
+                                                <span class="dropdown-link-description">Watch or listen to weekly BYU-Idaho devotional messages.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <div class="flex flex-col">
-                                                <a href="#" class="text-xl">The Rexburg Area</a>
-                                                <span class="text-lg text-accent-gray/90">Discover Rexburg's natural beauty and rich cultural history near BYU-Idaho.</span>
+                                            <div class="dropdown-link-content">
+                                                <a href="https://www.byui.edu/about#rexburg" class="dropdown-link-title">The Rexburg Area</a>
+                                                <span class="dropdown-link-description">Discover Rexburg's natural beauty and rich cultural history near BYU-Idaho.</span>
                                             </div>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">President's Office</span>
-                                                <span class="text-lg text-accent-gray/90">Meet BYU-Idaho's leadership and explore our strategic priorities.</span>
+                                            <a href="https://www.byui.edu/president/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">President's Office</span>
+                                                <span class="dropdown-link-description">Meet BYU-Idaho's leadership and explore our strategic priorities.</span>
                                             </a>
                                         </li>
                                     </ul>
@@ -466,39 +467,39 @@
                                 </div>
                             </li>
                             <li>
-                                <div class="flex w-full items-center justify-between text-2xl my-5">
-                                    <a href="#" class="font-bold">Academics</a>
-                                    <button type="button" class="dropdown-summary flex flex-1 self-stretch items-center justify-end cursor-pointer p-3" aria-label="Toggle Academics submenu" aria-expanded="false" aria-controls="mobile-academics-content">
-                                        <svg class="aspect-square h-6" aria-hidden="true">
+                                <div class="mobile-section-heading">
+                                    <a href="https://www.byui.edu/academics" class="strong-copy">Academics</a>
+                                    <button type="button" class="dropdown-summary" aria-label="Toggle Academics submenu" aria-expanded="false" aria-controls="mobile-academics-content">
+                                        <svg class="dropdown-icon" aria-hidden="true">
                                         <use href="#arrow-down-icon"/>
                                     </svg>
                                     </button>
                                 </div>
                                 <div id="mobile-academics-content" class="dropdown-content" inert aria-hidden="true">
                                     <div class="dropdown-inner">
-                                    <ul class="flex flex-col gap-2 mb-3">
+                                    <ul class="dropdown-links">
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Explore Majors</span>
-                                                <span class="text-lg text-accent-gray/90">With over 100 degrees available at BYU-Idaho, there's something for everyone.</span>
+                                            <a href="https://www.byui.edu/majors/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Explore Majors</span>
+                                                <span class="dropdown-link-description">With over 100 degrees available at BYU-Idaho, there's something for everyone.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Colleges and Departments.</span>
-                                                <span class="text-lg text-accent-gray/90">Learn about BYU-Idaho's colleges and academic departments.</span>
+                                            <a href="https://www.byui.edu/directories/colleges-and-departments" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Colleges and Departments.</span>
+                                                <span class="dropdown-link-description">Learn about BYU-Idaho's colleges and academic departments.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Academic Catalog</span>
-                                                <span class="text-lg text-accent-gray/90">Browse courses and programs in BYU-Idaho's academic catalog.</span>
+                                            <a href="https://www.byui.edu/catalog/#/home" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Academic Catalog</span>
+                                                <span class="dropdown-link-description">Browse courses and programs in BYU-Idaho's academic catalog.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <div class="flex flex-col">
-                                                <a href="#" class="text-xl">Academic Societies</a>
-                                                <span class="text-lg text-accent-gray/90">Academic societies offer learning and networking opportunities.</span>
+                                            <div class="dropdown-link-content">
+                                                <a href="https://www.byui.edu/academic-societies/" class="dropdown-link-title">Academic Societies</a>
+                                                <span class="dropdown-link-description">Academic societies offer learning and networking opportunities.</span>
                                             </div>
                                         </li>
                                     </ul>
@@ -506,67 +507,67 @@
                                 </div>
                             </li>
                             <li>
-                                <div class="flex w-full items-center justify-between text-2xl my-5">
-                                    <a href="#" class="font-bold">Admissions</a>
-                                    <button type="button" class="dropdown-summary flex flex-1 self-stretch items-center justify-end cursor-pointer p-3" aria-label="Toggle Admissions submenu" aria-expanded="false" aria-controls="mobile-admissions-content">
-                                        <svg class="aspect-square h-6" aria-hidden="true">
+                                <div class="mobile-section-heading">
+                                    <a href="https://www.byui.edu/admissions/" class="strong-copy">Admissions</a>
+                                    <button type="button" class="dropdown-summary" aria-label="Toggle Admissions submenu" aria-expanded="false" aria-controls="mobile-admissions-content">
+                                        <svg class="dropdown-icon" aria-hidden="true">
                                         <use href="#arrow-down-icon"/>
                                     </svg>
                                     </button>
                                 </div>
                                 <div id="mobile-admissions-content" class="dropdown-content" inert aria-hidden="true">
                                     <div class="dropdown-inner">
-                                        <ul class="flex flex-col gap-2 mb-3">
+                                        <ul class="dropdown-links">
                                             <li>
-                                                <a href="#" class="flex flex-col">
-                                                    <span class="text-xl">Apply Now</span>
-                                                    <span class="text-lg text-accent-gray/90">Find the requirements to start your BYU-Idaho application.</span>
+                                                <a href="https://www.byui.edu/admissions/apply" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">Apply Now</span>
+                                                    <span class="dropdown-link-description">Find the requirements to start your BYU-Idaho application.</span>
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#" class="flex flex-col">
-                                                    <span class="text-xl">Continue Your Application</span>
-                                                    <span class="text-lg text-accent-gray/90">Need to pick up where you left off? Finish your BYU-Idaho application now and take the next step toward your future.</span>
+                                                <a href="https://application.byui.edu/" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">Continue Your Application</span>
+                                                    <span class="dropdown-link-description">Need to pick up where you left off? Finish your BYU-Idaho application now and take the next step toward your future.</span>
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#" class="flex flex-col">
-                                                    <span class="text-xl">Application Help</span>
-                                                    <span class="text-lg text-accent-gray/90">Get support navigating BYU-Idaho's application process.</span>
+                                                <a href="https://www.byui.edu/admissions/application-help" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">Application Help</span>
+                                                    <span class="dropdown-link-description">Get support navigating BYU-Idaho's application process.</span>
                                                 </a>
                                             </li>
                                             <li>
-                                                <div href="#" class="flex flex-col">
-                                                    <a href="#" class="text-xl">Admissions Events</a>
-                                                    <span class="text-lg text-accent-gray/90">Sign up for tours, virtual events, and more at BYU-Idaho.</span>
+                                                <div class="dropdown-link-content">
+                                                    <a href="https://admissions-events.byui.edu/" class="dropdown-link-title">Admissions Events</a>
+                                                    <span class="dropdown-link-description">Sign up for tours, virtual events, and more at BYU-Idaho.</span>
                                                 </div>
                                             </li>
                                             <li>
-                                                <a href="#" class="flex flex-col">
-                                                    <span class="text-xl">Contact Admissions</span>
-                                                    <span class="text-lg text-accent-gray/90">Contact the Admissions Office to get your questions answered.</span>
+                                                <a href="https://www.byui.edu/admissions/connect-with-us" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">Contact Admissions</span>
+                                                    <span class="dropdown-link-description">Contact the Admissions Office to get your questions answered.</span>
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#" class="flex flex-col">
-                                                    <span class="text-xl">What Type of Student Are You?</span>
-                                                    <span class="text-lg text-accent-gray/90">BYU-Idaho offers several enrollment options tailored for international, transfer, and other types of students.</span>
+                                                <a href="https://www.byui.edu/admissions/apply#type-of-student" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">What Type of Student Are You?</span>
+                                                    <span class="dropdown-link-description">BYU-Idaho offers several enrollment options tailored for international, transfer, and other types of students.</span>
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#" class="flex flex-col">
-                                                    <span class="text-xl">Meet Your Rep</span>
-                                                    <span class="text-lg text-accent-gray/90">Find your Admissions Representative based on your location.</span>
+                                                <a href="https://www.byui.edu/admissions/meet-your-rep" class="dropdown-link-content">
+                                                    <span class="dropdown-link-title">Meet Your Rep</span>
+                                                    <span class="dropdown-link-description">Find your Admissions Representative based on your location.</span>
                                                 </a>
                                             </li>
-                                            <li class="bg-accent-gray/30 flex flex-col justify-center py-3 px-4 rounded-lg">
-                                                <a href="#">
-                                                    <img src="https://brightspotcdn.byui.edu/dims4/default/e44f725/2147483647/strip/true/crop/500x500+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F42%2Fbf%2F7f5f8601482fa7b1ac1e8a93a482%2Fapply-promo-nav-image.png" alt="Two students smiling as they exit a building" class="aspect-square w-50 rounded-lg overflow-hidden">
-                                                    <div class="py-3 flex flex-col gap-3">
-                                                        <span class="font-bold">Apply Now</span>
-                                                        <p class="text-sm"><span class="font-bold">Easy and free!</span> Fill out our application in as little as 10 minutes and then meet with your Church leaders. No application fee. No essays. No worries.</p>
+                                            <li class="mobile-promo-card">
+                                                <a href="https://application.byui.edu/">
+                                                    <img src="https://brightspotcdn.byui.edu/dims4/default/e44f725/2147483647/strip/true/crop/500x500+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F42%2Fbf%2F7f5f8601482fa7b1ac1e8a93a482%2Fapply-promo-nav-image.png" alt="Two students smiling as they exit a building" class="mobile-promo-image">
+                                                    <div class="mobile-promo-copy">
+                                                        <span class="strong-copy">Apply Now</span>
+                                                        <p class="small-copy"><span class="strong-copy">Easy and free!</span> Fill out our application in as little as 10 minutes and then meet with your Church leaders. No application fee. No essays. No worries.</p>
                                                     </div>
-                                                    <a href="#" class="text-lg arrow-link mb-3"><span>Apply</span><span>&RightArrow;</span></a>
+                                                    <span class="arrow-link mobile-promo-action"><span>Apply</span><span>&RightArrow;</span></span>
                                                 </a>
                                             </li>
                                         </ul>
@@ -574,72 +575,72 @@
                                 </div>
                             </li>
                             <li>
-                                <div class="flex w-full items-center justify-between text-2xl my-5">
-                                    <a href="#" class="font-bold">Student Life</a>
-                                    <button type="button" class="dropdown-summary flex flex-1 self-stretch items-center justify-end cursor-pointer p-3" aria-label="Toggle Student Life submenu" aria-expanded="false" aria-controls="mobile-student-life-content">
-                                        <svg class="aspect-square h-6" aria-hidden="true">
+                                <div class="mobile-section-heading">
+                                    <a href="https://www.byui.edu/student-life" class="strong-copy">Student Life</a>
+                                    <button type="button" class="dropdown-summary" aria-label="Toggle Student Life submenu" aria-expanded="false" aria-controls="mobile-student-life-content">
+                                        <svg class="dropdown-icon" aria-hidden="true">
                                         <use href="#arrow-down-icon"/>
                                     </svg>
                                     </button>
                                 </div>
                                 <div id="mobile-student-life-content" class="dropdown-content" inert aria-hidden="true">
                                     <div class="dropdown-inner">
-                                    <ul class="flex flex-col gap-2 mb-3">
-                                        <li><span class="font-bold text-brand-500 text-xs">INVOLVEMENT</span></li>
+                                    <ul class="dropdown-links">
+                                        <li><span class="dropdown-category">INVOLVEMENT</span></li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Activities</span>
-                                                <span class="text-lg text-accent-gray/90">Participate in exciting student activities across campus.</span>
+                                            <a href="https://www.byui.edu/student-guide/student-activities" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Activities</span>
+                                                <span class="dropdown-link-description">Participate in exciting student activities across campus.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Events</span>
-                                                <span class="text-lg text-accent-gray/90">Attend BYU-Idaho events, from socials to academic functions.</span>
+                                            <a href="https://www.byui.edu/calendar" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Events</span>
+                                                <span class="dropdown-link-description">Attend BYU-Idaho events, from socials to academic functions.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Leadership & Volunteering</span>
-                                                <span class="text-lg text-accent-gray/90">Join leadership and volunteer programs to make a difference.</span>
+                                            <a href="https://www.byui.edu/student-guide/volunteer-leadership-opportunities" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Leadership & Volunteering</span>
+                                                <span class="dropdown-link-description">Join leadership and volunteer programs to make a difference.</span>
                                             </a>
                                         </li>
-                                        <li><span class="font-bold text-brand-500 text-xs">LIVING</span></li>
+                                        <li><span class="dropdown-category">LIVING</span></li>
                                         <li>
-                                            <div class="flex flex-col">
-                                                <a href="#" class="text-xl">Housing</a>
-                                                <span class="text-lg text-accent-gray/90">Explore on- and off-campus housing options for students.</span>
+                                            <div class="dropdown-link-content">
+                                                <a href="https://www.byui.edu/housing/" class="dropdown-link-title">Housing</a>
+                                                <span class="dropdown-link-description">Explore on- and off-campus housing options for students.</span>
                                             </div>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Food</span>
-                                                <span class="text-lg text-accent-gray/90">Discover a variety of dining venues and meal options on campus.</span>
+                                            <a href="https://www.byui.edu/food-services/food-venues/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Food</span>
+                                                <span class="dropdown-link-description">Discover a variety of dining venues and meal options on campus.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Honor Code</span>
-                                                <span class="text-lg text-accent-gray/90">Review BYU-Idaho's Honor Code, including dress and grooming standards.</span>
+                                            <a href="https://www.byui.edu/student-honor-office/ces-honor-code" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Honor Code</span>
+                                                <span class="dropdown-link-description">Review BYU-Idaho's Honor Code, including dress and grooming standards.</span>
                                             </a>
                                         </li>
-                                        <li><span class="font-bold text-brand-500 text-xs">Support</span></li>
+                                        <li><span class="dropdown-category">Support</span></li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Health and Wellness</span>
-                                                <span class="text-lg text-accent-gray/90">Access BYU-Idaho's health, counseling, and wellness services.</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Help Center</span>
-                                                <span class="text-lg text-accent-gray/90">Find support with questions about departments across campus, office hours, and student services.</span>
+                                            <a href="https://www.byui.edu/health-and-wellness-services/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Health and Wellness</span>
+                                                <span class="dropdown-link-description">Access BYU-Idaho's health, counseling, and wellness services.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Career Center</span>
-                                                <span class="text-lg text-accent-gray/90">The Career Center will help you Get Ready, Get Confident, and Get the Job you deserve!</span>
+                                            <a href="https://www.byui.edu/contact-us/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Help Center</span>
+                                                <span class="dropdown-link-description">Find support with questions about departments across campus, office hours, and student services.</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://www.byui.edu/career/" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Career Center</span>
+                                                <span class="dropdown-link-description">The Career Center will help you Get Ready, Get Confident, and Get the Job you deserve!</span>
                                             </a>
                                         </li>
                                     </ul>
@@ -647,49 +648,49 @@
                                 </div>
                             </li>
                             <li>
-                                <div class="flex w-full items-center justify-between text-2xl my-5">
-                                    <a href="#" class="font-bold">Cost & Aid</a>
-                                    <button type="button" class="dropdown-summary flex flex-1 self-stretch items-center justify-end cursor-pointer p-3" aria-label="Toggle Cost & Aid submenu" aria-expanded="false" aria-controls="mobile-cost-aid-content">
-                                        <svg class="aspect-square h-6" aria-hidden="true">
+                                <div class="mobile-section-heading">
+                                    <a href="https://www.byui.edu/cost-and-aid" class="strong-copy">Cost & Aid</a>
+                                    <button type="button" class="dropdown-summary" aria-label="Toggle Cost & Aid submenu" aria-expanded="false" aria-controls="mobile-cost-aid-content">
+                                        <svg class="dropdown-icon" aria-hidden="true">
                                         <use href="#arrow-down-icon"/>
                                     </svg>
                                     </button>
                                 </div>
                                 <div id="mobile-cost-aid-content" class="dropdown-content" inert aria-hidden="true">
                                     <div class="dropdown-inner">
-                                    <ul class="flex flex-col gap-2 mb-3">
+                                    <ul class="dropdown-links">
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Tuition and Costs of Attendance</span>
-                                                <span class="text-lg text-accent-gray/90">Review BYU-Idaho's affordable tuition and attendance costs.</span>
+                                            <a href="https://www.byui.edu/financial-aid/tuition-and-cost-of-attendance" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Tuition and Costs of Attendance</span>
+                                                <span class="dropdown-link-description">Review BYU-Idaho's affordable tuition and attendance costs.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Scholarships</span>
-                                                <span class="text-lg text-accent-gray/90">Explore scholarships for incoming and current BYU-Idaho students.</span>
+                                            <a href="https://www.byui.edu/financial-aid/university-scholarship-overview" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Scholarships</span>
+                                                <span class="dropdown-link-description">Explore scholarships for incoming and current BYU-Idaho students.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="flex flex-col">
-                                                <span class="text-xl">Return on Investment</span>
-                                                <span class="text-lg text-accent-gray/90">See how BYU-Idaho provides top economic value for students.</span>
+                                            <a href="https://www.byui.edu/admissions/byui-best-in-value" class="dropdown-link-content">
+                                                <span class="dropdown-link-title">Return on Investment</span>
+                                                <span class="dropdown-link-description">See how BYU-Idaho provides top economic value for students.</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <div class="flex flex-col">
-                                                <a href="#" class="text-xl">Financial Aid Office</a>
-                                                <span class="text-lg text-accent-gray/90">Learn about financial aid options, including loans and grants.</span>
+                                            <div class="dropdown-link-content">
+                                                <a href="https://www.byui.edu/financial-aid/" class="dropdown-link-title">Financial Aid Office</a>
+                                                <span class="dropdown-link-description">Learn about financial aid options, including loans and grants.</span>
                                             </div>
                                         </li>
-                                        <li class="bg-accent-gray/30 flex flex-col justify-center py-3 px-4 rounded-lg">
-                                            <a href="#">
-                                                <img src="https://brightspotcdn.byui.edu/dims4/default/f36eaa3/2147483647/strip/true/crop/250x250+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F35%2F2c%2F9d13614a487ca2a0e488c1dfadbc%2Fbyui-giving-page-assets-0004-returned-missionary-scholarship.jpg" alt="A student stands smiling while wearing a suit" class="aspect-square w-50 rounded-lg overflow-hidden">
-                                                <div class="py-3 flex flex-col gap-3">
-                                                    <span class="font-bold">Scholarships for New Students</span>
-                                                    <p class="text-sm">All-new scholarships are available for new freshman and returned missionaries. See what you might quality for.</p>
+                                        <li class="mobile-promo-card">
+                                            <a href="https://www.byui.edu/cost-and-aid#scholarships">
+                                                <img src="https://brightspotcdn.byui.edu/dims4/default/f36eaa3/2147483647/strip/true/crop/250x250+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F35%2F2c%2F9d13614a487ca2a0e488c1dfadbc%2Fbyui-giving-page-assets-0004-returned-missionary-scholarship.jpg" alt="A student stands smiling while wearing a suit" class="mobile-promo-image">
+                                                <div class="mobile-promo-copy">
+                                                    <span class="strong-copy">Scholarships for New Students</span>
+                                                    <p class="small-copy">All-new scholarships are available for new freshman and returned missionaries. See what you might quality for.</p>
                                                 </div>
-                                                <a href="#" class="text-lg arrow-link mb-3"><span>New Scholarships</span><span>&RightArrow;</span></a>
+                                                <span class="arrow-link mobile-promo-action"><span>New Scholarships</span><span>&RightArrow;</span></span>
                                             </a>
                                         </li>
                                     </ul>
@@ -723,27 +724,27 @@
 
             <section id="icon-bar" class="icon-bar">
                 <ul>
-                    <li><a href="#">
+                    <li><a href="https://www.byui.edu/apply/">
                         <img src="https://brightspotcdn.byui.edu/b1/96/c5adc8ba462f83d6c1649e13dc9e/clipboard-checklist-byu-royal.svg" alt="Clipboard">
                             <span>Apply</span>
                         </a></li>
-                    <li><a href="#">
+                    <li><a href="https://www.byui.edu/majors/">
                         <img src="https://brightspotcdn.byui.edu/18/37/219d30d74f3eaeabf5ce3a48adb0/graduate-cap-byu-royal.svg" alt="Graduation Cap">
                         <span>Explore Majors</span>
                     </a></li>
-                    <li><a href="#">
+                    <li><a href="https://www.byui.edu/admissions/">
                         <img src="https://brightspotcdn.byui.edu/61/32/fc0d58ca437fb6f4eb940a4f59fe/envelope-money-payroll-byu-royal.svg" alt="Envelope">
                         <span>Admissions</span>
                     </a></li>
-                    <li><a href="#">
+                    <li><a href="https://www.byui.edu/cost-and-aid/">
                         <img src="https://brightspotcdn.byui.edu/e3/00/254741654bfaaff9064473ab6533/calculator-byu-royal.svg" alt="Calculator">
                         <span>Costs & Aid</span>
                     </a></li>
-                    <li><a href="#">
+                    <li><a href="https://www.byui.edu/financial-aid/university-scholarship-overview/">
                         <img src="https://brightspotcdn.byui.edu/15/ab/c42302e3428b9be0629d03228123/levels-money-membership-byu-royal.svg" alt="Money">
                         <span>Scholarships</span>
                     </a></li>
-                    <li><a href="#">
+                    <li><a href="https://www.byui.edu/campus-tours/">
                         <img src="https://brightspotcdn.byui.edu/f4/42/caf1e0084df08d9da579eda955a0/spori-byui.svg" alt="Spori Building SVG">
                         <span>Visit Campus</span>
                     </a></li>
@@ -755,8 +756,8 @@
                 <div class="content-container feature-layout">
                     <div class="feature-copy">
                         <h2 class="section-heading">Develop Discipleship</h2>
-                        <p class="text-lg">You’ll grow not only in academic and professional skills, but also in faith, integrity, and other Christlike attributes.</p>
-                        <a href="#" class="text-lg arrow-link">
+                        <p class="lead-copy">You’ll grow not only in academic and professional skills, but also in faith, integrity, and other Christlike attributes.</p>
+                        <a href="https://www.byui.edu/about" class="arrow-link feature-link">
                             <span>About BYU-I</span>
                             <span>&RightArrow;</span>
                         </a>
@@ -766,12 +767,12 @@
                 </div>
             </section>
 
-            <section class="section-spacing bg-accent-gray/10">
+            <section class="section-spacing muted-section">
                 <div class="content-container feature-layout">
                     <div class="feature-copy">
-                        <h2 class="section-heading"><a href="#">Education Designed to Take You Further</a></h2>
-                        <p class="text-lg">BYU-Idaho provides a rigorous, teaching-focused education, personal mentorship, and hands-on learning to prepare students for careers and graduate school.</p>
-                        <a href="#" class="text-lg arrow-link"><span>Explore Academics</span><span>&RightArrow;</span></a>
+                        <h2 class="section-heading">Education Designed to Take You Further</h2>
+                        <p class="lead-copy">BYU-Idaho provides a rigorous, teaching-focused education, personal mentorship, and hands-on learning to prepare students for careers and graduate school.</p>
+                        <a href="https://www.byui.edu/academics" class="arrow-link feature-link"><span>Explore Academics</span><span>&RightArrow;</span></a>
                     </div>
 
                     <img src="https://brightspotcdn.byui.edu/dims4/default/f427afe/2147483647/strip/true/crop/890x500+0+0/resize/1780x1000!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F0c%2F02%2F3e8dd27341f9a7891627c7cf9081%2Ffinalalumnitemplate.jpg" alt="Students have graduated to work in industries such as aerospace." class="content-image">
@@ -780,10 +781,10 @@
 
             </section>
 
-            <section id="video-carousel" class="section-spacing content-container text-black dark:text-white">
-                <div class="section-intro text-center">
+            <section id="video-carousel" class="section-spacing content-container">
+                <div class="section-intro centered-intro">
                     <h2 class="section-heading">Hear What Students Are Saying</h2>
-                    <div class="p-0.5 bg-brand-500 min-w-40"></div>
+                    <div class="section-divider"></div>
                     <p>93% of graduating students say they would choose BYU-Idaho again. Hear how BYUI shaped their faith, learning, and future.</p>
                 </div>
                 <template id="video-controls-template">
@@ -841,25 +842,25 @@
                 </div>
             </section>
 
-            <section id="activity-content" class="section-spacing bg-accent-gray/10">
+            <section id="activity-content" class="section-spacing">
                 <div class="content-container">
                     <h2 class="section-heading">Find Your Fun</h2>
-                    <p class="text-lg">With all there is to do on campus, BYU-Idaho is big enough to meet new people every day, but small enough to make lifelong friendships.</p>
+                    <p class="lead-copy">With all there is to do on campus, BYU-Idaho is big enough to meet new people every day, but small enough to make lifelong friendships.</p>
 
                     <div class="activity-layout">
                         <div class="activity-item">
                             <img src="https://brightspotcdn.byui.edu/dims4/default/b2fae83/2147483647/strip/true/crop/4000x4000+2000+0/resize/1136x1136!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F6c%2Fda%2F38111a7e43b3a3df443588a660be%2F230909-inight-397.png"
                                  alt="A large crowd at a dance" class="content-image activity-image">
                             <div class="activity-copy">
-                                <div class="w-1/3 h-1 bg-brand-500"></div>
+                                <div class="activity-divider"></div>
                                 <h3 class="content-heading">Life on Campus</h3>
                                 <p class="activity-description">Connect with others who share your values. With 1,000s of campus activities, there's something for everyone. </p>
-                                <a href="#" class="text-lg arrow-link">
+                                <a href="https://www.byui.edu/student-life" class="arrow-link feature-link">
                                     <span>Student Life</span>
                                     <span>&RightArrow;</span>
                                 </a>
 
-                                <a href="#" class="text-lg arrow-link">
+                                <a href="https://www.byui.edu/housing/" class="arrow-link feature-link">
                                     <span>Housing</span>
                                     <span>&RightArrow;</span>
                                 </a>
@@ -870,10 +871,10 @@
                             <img src="https://brightspotcdn.byui.edu/dims4/default/1a81fb5/2147483647/strip/true/crop/3818x3818+1376+0/resize/1136x1136!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F59%2F02%2F6983962741fdb5e80d19a2b9712a%2F190710-mountainbiking-04.jpg"
                                  alt="A couple biking on a trail between large bushes" class="content-image activity-image">
                             <div class="activity-copy">
-                                <div class="w-1/3 h-1 bg-brand-500"></div>
+                                <div class="activity-divider"></div>
                                 <h3 class="content-heading">Explore Idaho's Epic Landscape</h3>
                                 <p class="activity-description">From rock climbing and kayaking to hiking and whitewater rafting, enjoy the very best outdoor recreation that Southeast Idaho has to offer</p>
-                                <a href="#" class="text-lg arrow-link">
+                                <a href="https://www.byui.edu/student-life#southeast-idaho" class="arrow-link feature-link">
                                     <span>Explore Southeast Idaho</span>
                                     <span>&RightArrow;</span>
                                 </a>
@@ -883,70 +884,70 @@
                 </div>
             </section>
 
-            <section id="campus-news" class="section-spacing bg-accent-gray/30">
+            <section id="campus-news" class="section-spacing">
                 <div class="content-container news-content">
-                    <h2 class="section-heading text-center">News at BYU-Idaho</h2>
+                    <h2 class="section-heading centered-heading">News at BYU-Idaho</h2>
                     <div class="news-layout">
-                        <a href="#" class="md:row-span-2 transition-transform duration-300 hover:scale-[1.02]">
-                            <div class="bg-white dark:bg-black dark:text-white rounded-lg overflow-hidden h-full">
+                        <a href="https://www.byui.edu/live/https:/www.byui.edu/newsroom/categories/campus-events/country-rascal-flatts-coming-to-byu-idaho-this-spring" class="featured-news-link">
+                            <div class="featured-news-card">
                                 <img src="https://brightspotcdn.byui.edu/dims4/default/ff2f9ff/2147483647/strip/true/crop/7510x4208+0+401/resize/1260x706!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F04%2F0f%2F72d5af694a6d96b2023ce4b7229b%2Fmoline-35.jpg"
                                      alt="Rascal Flatts on a stage">
-                                <div class="news-card-copy flex flex-col">
+                                <div class="news-card-copy news-copy-stack">
                                     <div>
-                                        <span class="text-brand-500/70 dark:text-brand-400 italic">Campus Events</span>
+                                        <span class="news-category">Campus Events</span>
                                         <span> - </span>
-                                        <span class="text-black/70 dark:text-white/70 italic">November 18, 2026</span>
+                                        <span class="news-date">November 18, 2026</span>
                                     </div>
-                                    <h3 class="content-heading py-3">Country Rascal Flatts Coming to BYU-Idaho This Spring</h3>
+                                    <h3 class="content-heading news-title">Country Rascal Flatts Coming to BYU-Idaho This Spring</h3>
                                     <p>The trio behind “Bless The Broken Road,” “What Hurts the Most,” and “Life Is a Highway” will perform at the BYU-Idaho Center on Saturday, March 20, 2027.</p>
-                                    <p class="py-2 arrow-link mt-auto md:hidden"><span>Read More</span><span>&RightArrow;</span></p>
+                                    <p class="arrow-link featured-news-action"><span>Read More</span><span>&RightArrow;</span></p>
                                 </div>
                             </div>
                         </a>
-                        <a href="#" class="transition-transform duration-300 hover:scale-[1.02]">
-                            <div class="bg-white dark:bg-black dark:text-white rounded-lg overflow-hidden news-card-copy h-full flex flex-col">
+                        <a href="https://www.byui.edu/newsroom/categories/career-ready/a-professors-guidance-opened-the-door-to-prestigious-graduate-program" class="news-link">
+                            <div class="news-card-copy news-card">
                                 <div>
-                                    <span class="text-brand-500/70 dark:text-brand-400 italic">Career-Ready</span>
+                                    <span class="news-category">Career-Ready</span>
                                     <span> - </span>
-                                    <span class="text-black/70 dark:text-white/70 italic">November 13, 2026</span>
+                                    <span class="news-date">November 13, 2026</span>
                                 </div>
-                                <h3 class="content-heading py-3">A Professor’s Guidance Opened the Door to Prestigious Graduate Program</h3>
+                                <h3 class="content-heading news-title">A Professor’s Guidance Opened the Door to Prestigious Graduate Program</h3>
                                 <p>Learn how individualized faculty mentorship helped Brian Ellis recognize and pursue an opportunity for admission to the University of Chicago Booth’s prestigious graduate business program that he hadn't previously considered.</p>
-                                <p class="py-2 arrow-link mt-auto"><span>Read More</span><span>&RightArrow;</span></p>
+                                <p class="arrow-link news-action"><span>Read More</span><span>&RightArrow;</span></p>
                             </div>
                         </a>
-                        <a href="#" class="transition-transform duration-300 hover:scale-[1.02]">
-                            <div class="bg-white dark:bg-black dark:text-white rounded-lg overflow-hidden news-card-copy h-full flex flex-col">
+                        <a href="https://www.byui.edu/newsroom/categories/career-ready/byu-idaho-graduate-helps-land-spacecraft-on-the-moon" class="news-link">
+                            <div class="news-card-copy news-card">
                                 <div>
-                                    <span class="text-brand-500/70 dark:text-brand-400 italic">Career-Ready</span>
+                                    <span class="news-category">Career-Ready</span>
                                     <span> - </span>
-                                    <span class="text-black/70 dark:text-white/70 italic">November 13, 2026</span>
+                                    <span class="news-date">November 13, 2026</span>
                                 </div>
-                                <h3 class="content-heading py-3">BYU-Idaho Graduate Helps Land Spacecraft on the Moon</h3>
+                                <h3 class="content-heading news-title">BYU-Idaho Graduate Helps Land Spacecraft on the Moon</h3>
                                 <p>BYUI graduate credits small classes, personal faculty mentoring, and hands-on group projects with helping him develop the skills and confidence to pursue an engineering career with top aerospace companies.</p>
-                                <p class="py-2 arrow-link mt-auto"><span>Read More</span><span>&RightArrow;</span></p>
+                                <p class="arrow-link news-action"><span>Read More</span><span>&RightArrow;</span></p>
                             </div>
                         </a>
                     </div>
-                    <a href="#" class="bg-brand-500 text-white px-5 py-3 rounded-full">Newsroom &RightArrow;</a>
+                    <a href="https://www.byui.edu/newsroom/" class="newsroom-link">Newsroom &RightArrow;</a>
                 </div>
             </section>
 
             <section id="next-steps">
                 <div class="content-container section-spacing">
-                    <h2 class="section-heading text-center">What's Next?</h2>
+                    <h2 class="section-heading centered-heading">What's Next?</h2>
                     <ul class="button-list">
-                        <li><a href="#">Admissions</a></li>
-                        <li><a href="#">Apply for Free</a></li>
-                        <li><a href="#">Request More Info</a></li>
-                        <li><a href="#">Explore Campus</a></li>
+                        <li><a href="https://www.byui.edu/admissions">Admissions</a></li>
+                        <li><a href="https://www.byui.edu/admissions/apply">Apply for Free</a></li>
+                        <li><a href="https://info.byui.edu/">Request More Info</a></li>
+                        <li><a href="https://www.byui.edu/campus-tours/">Explore Campus</a></li>
                     </ul>
                 </div>
-                    <div class="w-full bg-slate-900"> <!-- Background container to see the transparency -->
+                    <div class="campus-panorama"> <!-- Background container to see the transparency -->
                         <div class="image-container">
                             <img
                                     src="https://brightspotcdn.byui.edu/dims4/default/f3df881/2147483647/strip/true/crop/8000x2393+0+0/resize/1920x574!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fd0%2Fb7%2F3ad15df347ec9a79d4928e8327ff%2F210519-campus-aerial-25-footer.png"
-                                    alt="Fading Landscape"
+                                    alt="Arial panorama of the Brigham Young University-Idaho campus"
                                     class="fading-image"
                             />
                         </div>
@@ -955,71 +956,71 @@
         </main>
 
         <footer>
-            <div id="top-footer" class="bg-brand-500 flex flex-col items-center py-10 gap-5 text-white text-xl md:flex-row md:px-10 md:w-full md:items-start">
-                <a href="#" class="md:mr-10"><img src="https://brightspotcdn.byui.edu/05/03/49af98c440f3b6174c307b9005a0/byu-i-footer-logo.svg" alt="Brigham Young University-Idaho Logo"></a>
-                <div class="w-full">
-                    <div id="central-footer" class="grow w-fit md:w-full mx-auto flex flex-col gap-5 mb-15">
-                        <ul id="contact-section" class="flex flex-col gap-5 items-center border-b-2 border-brand-100 w-fit pb-5 md:flex-row md:w-full md:justify-start">
-                            <li>Call or Text <a href="#" class="underline">123-456-7890</a></li>
-                            <li><a href="#" class="underline">ask@byui.edu</a></li>
-                            <li><a href="#" class="underline">WhatsApp</a></li>
-                            <li><a href="#" class="underline">Get Help</a></li>
+            <div id="top-footer">
+                <a href="https://www.byui.edu/" class="footer-logo"><img src="https://brightspotcdn.byui.edu/05/03/49af98c440f3b6174c307b9005a0/byu-i-footer-logo.svg" alt="Brigham Young University-Idaho Logo"></a>
+                <div class="footer-main">
+                    <div id="central-footer">
+                        <ul id="contact-section">
+                            <li>Call or Text <a href="tel:2084961411" class="footer-contact-link">2084961411</a></li>
+                            <li><a href="mailto:ask@byui.edu" class="footer-contact-link">ask@byui.edu</a></li>
+                            <li><a href="https://www.byui.edu/whatsapp/" class="footer-contact-link">WhatsApp</a></li>
+                            <li><a href="https://www.byui.edu/contact/" class="footer-contact-link">Get Help</a></li>
                         </ul>
-                        <ul id="key-pages" class="flex flex-col gap-5 items-center w-fit mx-auto md:w-full md:flex-row md:justify-start">
-                            <li><a href="#" class="hover:underline">Devotionals</a></li>
-                            <li><a href="#" class="hover:underline">Campus Map</a></li>
-                            <li><a href="#" class="hover:underline">Campus Tours</a></li>
-                            <li><a href="#" class="hover:underline">Employment</a></li>
-                            <li><a href="#" class="hover:underline">Give to BYU-Idaho</a></li>
+                        <ul id="key-pages">
+                            <li><a href="https://www.byui.edu/speeches/devotionals" class="footer-link">Devotionals</a></li>
+                            <li><a href="https://maps.byui.edu/" class="footer-link">Campus Map</a></li>
+                            <li><a href="https://www.byui.edu/campus-tours/" class="footer-link">Campus Tours</a></li>
+                            <li><a href="https://www.byui.edu/human-resources/" class="footer-link">Employment</a></li>
+                            <li><a href="https://www.byui.edu/giving/" class="footer-link">Give to BYU-Idaho</a></li>
                         </ul>
                     </div>
-                    <ul id="social-media" class="flex w-fit mx-auto gap-5 md:mx-0">
-                        <li><a href="#" aria-label="X">
-                            <svg class="aspect-square w-5" width="20" height="20" viewBox="0 0 1200 1227" aria-hidden="true" focusable="false">
+                    <ul id="social-media">
+                        <li><a href="https://x.com/byuidaho" aria-label="X">
+                            <svg class="social-icon" width="20" height="20" viewBox="0 0 1200 1227" aria-hidden="true" focusable="false">
                                 <use href="#x-logo"/>
                             </svg>
                         </a></li>
-                        <li><a href="#" aria-label="Instagram">
-                            <svg class="aspect-square w-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <li><a href="https://www.instagram.com/byuidaho/" aria-label="Instagram">
+                            <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                 <use href="#instagram-logo"/>
                             </svg>
 
 
                         </a></li>
-                        <li><a href="#" aria-label="YouTube">
-                            <svg class="aspect-square w-5" width="20" height="20" viewBox="0 0 576 512" aria-hidden="true" focusable="false">
+                        <li><a href="https://www.youtube.com/byui" aria-label="YouTube">
+                            <svg class="social-icon" width="20" height="20" viewBox="0 0 576 512" aria-hidden="true" focusable="false">
                                 <use href="#youtube-logo"/>
                             </svg>
                         </a></li>
-                        <li><a href="#" aria-label="Facebook">
-                            <svg class="aspect-square w-5" width="20" height="20" viewBox="0 0 320 512" aria-hidden="true" focusable="false">
+                        <li><a href="https://www.facebook.com/BYUID" aria-label="Facebook">
+                            <svg class="social-icon" width="20" height="20" viewBox="0 0 320 512" aria-hidden="true" focusable="false">
                                 <use href="#facebook-logo"/>
                             </svg>
                         </a></li>
-                        <li><a href="#" aria-label="LinkedIn">
-                            <svg class="aspect-square w-5" width="20" height="20" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                        <li><a href="https://www.linkedin.com/company/byu-idaho" aria-label="LinkedIn">
+                            <svg class="social-icon" width="20" height="20" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
                                 <use href="#linkedin-logo"/>
                             </svg>
                         </a></li>
                     </ul>
                 </div>
             </div>
-            <div id="bottom-footer" class="bg-accent-gray/10 dark:bg-black min-h-5 flex flex-col md:flex-row dark:text-white px-5 md:px-15 py-10">
-                <div id="address" class="flex flex-col gap-2 text-sm mb-10 md:mb-5">
-                    <span class="font-bold">Welcome Center</span>
+            <div id="bottom-footer">
+                <div id="address">
+                    <span class="strong-copy">Welcome Center</span>
                     <span>101 E. Viking Drive</span>
                     <span>Rexburg, ID 83460</span>
                 </div>
-                <ul id="disclaimers" class="flex flex-wrap gap-3 text-sm mx-auto">
-                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Accessibility</a></li>
-                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Technical Help</a></li>
-                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Room Scheduling</a></li>
-                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Website Feedback</a></li>
-                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Security</a></li>
-                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Privacy</a></li>
-                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Legal</a></li>
-                    <li class="border-r-2 border-brand-100 pr-3 h-fit"><a href="#" class="hover:underline">Cookie Preferences</a></li>
-                    <li class="pr-3"><a href="#" class="hover:underline">&copy; 2026 BYU-Idaho</a></li>
+                <ul id="disclaimers">
+                    <li class="footer-disclaimer-item"><a href="https://www.byui.edu/disability-services/" class="footer-link">Accessibility</a></li>
+                    <li class="footer-disclaimer-item"><a href="https://www.byui.edu/information-technology/" class="footer-link">Technical Help</a></li>
+                    <li class="footer-disclaimer-item"><a href="https://www.byui.edu/scheduling-office/" class="footer-link">Room Scheduling</a></li>
+                    <li class="footer-disclaimer-item"><a href="https://td.byui.edu/TDClient/75/Portal/Requests/TicketRequests/NewForm?ID=pGAEmNLYsIs_" class="footer-link">Website Feedback</a></li>
+                    <li class="footer-disclaimer-item"><a href="https://www.byui.edu/security/" class="footer-link">Security</a></li>
+                    <li class="footer-disclaimer-item"><a href="https://cesprivacy.org/ces-institutions-privacy-notice" class="footer-link">Privacy</a></li>
+                    <li class="footer-disclaimer-item"><a href="https://www.byui.edu/legal/" class="footer-link">Legal</a></li>
+                    <li class="footer-disclaimer-item"><a href="https://www.byui.edu/legal/byu-idaho-cookies-preferences" class="footer-link">Cookie Preferences</a></li>
+                    <li class="footer-copyright-item"><a href="https://www.byui.edu/copyright/copyright-use-information" class="footer-link">&copy; 2026 BYU-Idaho</a></li>
                 </ul>
             </div>
         </footer>
@@ -1039,17 +1040,17 @@
                 <label title="Light">
                     <input type="radio" name="theme-preference" value="light">
                     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#light-mode-icon"/></svg>
-                    <span class="sr-only">Light</span>
+                    <span class="visually-hidden">Light</span>
                 </label>
                 <label title="System">
                     <input type="radio" name="theme-preference" value="system">
                     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#settings-icon"/></svg>
-                    <span class="sr-only">System</span>
+                    <span class="visually-hidden">System</span>
                 </label>
                 <label title="Dark">
                     <input type="radio" name="theme-preference" value="dark">
                     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#dark-mode-icon"/></svg>
-                    <span class="sr-only">Dark</span>
+                    <span class="visually-hidden">Dark</span>
                 </label>
             </fieldset>
         </div>

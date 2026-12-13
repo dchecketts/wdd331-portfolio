@@ -22,5 +22,41 @@
 }
 
 @utility image-container {
-    @apply w-full h-[256px] bg-background;
+    @apply w-full h-64 bg-background;
+}
+
+/* Reusable presentation helpers.
+   Preserve utility precedence over the component defaults in classes.css. */
+@layer utilities {
+    .small-copy {
+        @apply text-sm;
+    }
+
+    .feature-link {
+        @apply text-lg;
+    }
+
+    .visually-hidden {
+        @apply sr-only;
+    }
+
+    .strong-copy {
+        @apply font-bold;
+    }
+
+    .lead-copy {
+        @apply text-lg;
+    }
+
+    .muted-section {
+        @apply bg-accent-gray/10;
+    }
+
+    .centered-intro {
+        @apply text-center;
+    }
+
+    .centered-heading {
+        @apply text-center;
+    }
 }
