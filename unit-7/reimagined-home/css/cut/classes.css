@@ -211,7 +211,7 @@ html.video-modal-open {
     @apply absolute rounded-2xl border border-accent-gray/20 bg-white dark:bg-black shadow-xl w-max;
     top: calc(100% + 0.75rem);
     left: var(--bubble-left, 1rem);
-    max-width: calc(100vw - 2rem);
+    max-width: min(52ch, calc(100vw - 2rem));
 
     &::before {
         @apply content-[''] absolute size-4;
@@ -229,14 +229,34 @@ html.video-modal-open {
     max-height: calc(100dvh - 11rem);
     border-radius: inherit;
 
+    > ul > li > a {
+        @apply rounded-lg p-2;
+
+        &:not(:has(img)):hover, &:not(:has(img)):focus-visible {
+            @apply bg-accent-gray/20;
+        }
+    }
+
     > ul {
-        @apply flex flex-col gap-4 px-6 py-6 mb-0;
+        @apply flex flex-col gap-1 p-2 mb-0;
 
         > li {
-            @apply max-w-[48ch] wrap-anywhere;
+            @apply min-w-0 w-full wrap-anywhere;
         }
 
-        .whitespace-nowrap {
+        > li > span {
+            @apply block px-2 py-1;
+        }
+
+        > li:has(img) > a {
+            @apply grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 p-4;
+
+            > img {
+                @apply w-full h-auto aspect-square;
+            }
+        }
+
+        .navigation-label {
             @apply whitespace-normal;
         }
     }

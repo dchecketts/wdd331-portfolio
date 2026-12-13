@@ -155,7 +155,7 @@ function toggleDesktopSearch(isOpen: boolean) {
         desktopSearchPanel.parentElement?.classList.toggle("is-open", isOpen);
     }
     desktopSearchButton?.setAttribute("aria-expanded", String(isOpen));
-    desktopSearchButton?.setAttribute("aria-label", isOpen ? "Close search" : "Open search");
+    desktopSearchButton?.setAttribute("aria-label", isOpen ? "Search" : "Open search");
     if (isOpen) {
         desktopDropdowns.forEach((dropdown) => setDropdownExpanded(dropdown, false));
         desktopSearchInput?.focus();
@@ -163,7 +163,13 @@ function toggleDesktopSearch(isOpen: boolean) {
 }
 
 desktopSearchButton?.addEventListener("click", () => {
-    toggleDesktopSearch(desktopSearchButton.getAttribute("aria-expanded") !== "true");
+    if (desktopSearchButton.getAttribute("aria-expanded") === "true") {
+        if (desktopSearchPanel instanceof HTMLFormElement) {
+            desktopSearchPanel.requestSubmit();
+        }
+    } else {
+        toggleDesktopSearch(true);
+    }
 });
 
 window.addEventListener("resize", () => {
@@ -204,13 +210,12 @@ function toggleMenu(isOpen: boolean) {
     if (!isOpen) {
         dropdowns.forEach((dropdown) => setDropdownExpanded(dropdown, false));
     }
-    mobileMenu?.classList.toggle("translate-x-full", !isOpen);
-    mobileMenu?.classList.toggle("translate-x-0", isOpen);
+    mobileMenu?.classList.toggle("is-open", isOpen);
     if (mobileMenu) mobileMenu.inert = !isOpen;
     mobileMenuButton?.setAttribute("aria-expanded", String(isOpen));
     mobileMenuButton?.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     // Lock only the viewport; locking body changes the sticky header's scroll container.
-    document.documentElement.classList.toggle("overflow-hidden", isOpen);
+    document.documentElement.classList.toggle("mobile-menu-open", isOpen);
 }
 
 mobileMenuButton?.addEventListener("click", () => {
