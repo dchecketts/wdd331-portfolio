@@ -156,11 +156,11 @@
 
     @keyframes status-pulse {
         0% {
-            background-color: var(--color-accent);
+            opacity: 1;
         }
 
         100% {
-            background-color: var(--color-surface);
+            opacity: 0.72;
         }
     }
 
