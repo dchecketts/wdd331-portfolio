@@ -91,6 +91,7 @@ shown above; for a standalone meaningful icon, use `role="img"` and an
 ### Unit 6
 
 - [View Transitions Lab](unit-6/view-transition/index.html)
+- [Meaningful Motion with Reduced-Motion Support](unit-6/motion/index.html)
 
 ### Unit 7
 

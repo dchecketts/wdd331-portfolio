@@ -1,0 +1,199 @@
+/* main.css is linked first; reuse its tokens and add only page-specific styles here. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.site-header nav a {
+    padding: var(--spacing-sm) var(--spacing-md);
+    color: var(--header-text);
+    text-decoration: none;
+}
+
+.site-header nav a:hover {
+    color: var(--header-text);
+    text-decoration-line: underline;
+}
+
+.site-header nav a:focus-visible {
+    outline: 2px solid var(--header-text);
+    outline-offset: 3px;
+}
+
+.nav-cta {
+    font-weight: 700;
+}
+
+.dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+}
+
+.status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-block: var(--spacing-lg);
+}
+
+.btn-secondary {
+    border: 1px solid var(--color-accent);
+    background-color: var(--color-bg);
+    color: var(--color-accent);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-hover);
+    color: var(--header-text);
+}
+
+.btn-ghost {
+    border: 0;
+    background-color: var(--color-bg);
+    color: var(--color-accent);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+    background-color: var(--color-bg);
+    color: var(--color-accent-hover);
+}
+
+.card {
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+}
+
+.card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    margin-block-end: var(--spacing-sm);
+}
+
+.card p {
+    margin-block-end: var(--spacing-md);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--spacing-md);
+}
+
+.card:hover {
+    border-color: var(--color-accent);
+}
+
+.card-link {
+    @apply no-underline;
+}
+
+.card-link:hover {
+    @apply underline;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--rounded-pill);
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--font-size-body);
+    font-weight: 700;
+    color: var(--header-text);
+    background-color: var(--color-accent);
+}
+
+/* Restrict motion to named properties and users who have not requested less motion. */
+@media (prefers-reduced-motion: no-preference) {
+    .site-header nav a,
+    .card-link {
+        @apply transition-[color,text-decoration-color] duration-150 ease-out;
+    }
+
+    .btn {
+        @apply transition-[background-color,color,box-shadow] duration-200 ease-out;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+        @apply shadow-md;
+    }
+
+    .card {
+        @apply transition-[translate,border-color,box-shadow] duration-200 ease-out;
+    }
+
+    .card:hover {
+        @apply -translate-y-1 shadow-md;
+    }
+
+    .status-badge {
+        animation: status-pulse 900ms ease-in-out infinite alternate;
+    }
+
+    @keyframes status-pulse {
+        0% {
+            background-color: var(--color-accent);
+        }
+
+        100% {
+            background-color: var(--color-surface);
+        }
+    }
+
+    ::view-transition-old(root) {
+        animation: 160ms ease-in both view-fade-out;
+    }
+
+    ::view-transition-new(root) {
+        animation: 220ms ease-out both view-fade-in;
+    }
+
+    @keyframes view-fade-out {
+        to {
+            opacity: 0;
+            transform: translateY(-0.25rem);
+        }
+    }
+
+    @keyframes view-fade-in {
+        from {
+            opacity: 0;
+            transform: translateY(0.25rem);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-badge {
+        animation: none;
+    }
+}
